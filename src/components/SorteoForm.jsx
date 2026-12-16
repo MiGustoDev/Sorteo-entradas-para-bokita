@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const STORAGE_KEY = 'mg_sorteo_boca_leads_v1';
 
@@ -30,24 +30,26 @@ function saveLeadLocally(lead) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
 }
 
+const CODE_ALPHABET = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
 function generateCode() {
-  const rand = Math.floor(1000 + Math.random() * 9000);
-  return `MG-BOCA-${rand}`;
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  const suffix = Array.from(bytes, (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
+  return `MG-BOCA-${suffix}`;
 }
 
-export default function SorteoForm({ onOpenBases, basesAcceptedFromModal, onSuccess }) {
+export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSuccess }) {
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [submittedLead, setSubmittedLead] = useState(null);
 
-  // Sincroniza cuando el usuario acepta desde el modal
-  if (basesAcceptedFromModal && !form.bases) {
+  useEffect(() => {
+    if (basesAcceptSignal <= 0) return;
     setForm((prev) => ({ ...prev, bases: true }));
-    if (errors.bases) {
-      setErrors((prev) => ({ ...prev, bases: '' }));
-    }
-  }
+    setErrors((prev) => (prev.bases ? { ...prev, bases: '' } : prev));
+  }, [basesAcceptSignal]);
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;

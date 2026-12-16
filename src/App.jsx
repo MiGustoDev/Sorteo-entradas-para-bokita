@@ -4,19 +4,18 @@ import SorteoForm from './components/SorteoForm.jsx';
 import BasesModal from './components/BasesModal.jsx';
 import { launchConfetti } from './utils/confetti.js';
 
+const SORTEO_END_DATE =
+  import.meta.env.VITE_SORTEO_END_DATE || '2026-12-23T23:59:59-03:00';
+
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
-  const [acceptedFromModal, setAcceptedFromModal] = useState(false);
+  const [basesAcceptSignal, setBasesAcceptSignal] = useState(0);
   const confettiRef = useRef(null);
 
-  // Fecha de cierre del sorteo (por defecto: 7 días desde ahora)
-  const sorteoEndDate = useMemo(
-    () => new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
-    []
-  );
+  const sorteoEndDate = useMemo(() => new Date(SORTEO_END_DATE), []);
 
   function handleAcceptModal() {
-    setAcceptedFromModal(true);
+    setBasesAcceptSignal((n) => n + 1);
     setModalOpen(false);
   }
 
@@ -84,7 +83,7 @@ export default function App() {
             <div className="form-wrapper">
               <SorteoForm
                 onOpenBases={() => setModalOpen(true)}
-                basesAcceptedFromModal={acceptedFromModal}
+                basesAcceptSignal={basesAcceptSignal}
                 onSuccess={() => launchConfetti(confettiRef.current)}
               />
             </div>

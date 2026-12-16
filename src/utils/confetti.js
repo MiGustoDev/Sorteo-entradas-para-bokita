@@ -1,10 +1,12 @@
 export function launchConfetti(canvas) {
   if (!canvas) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   const ctx = canvas.getContext('2d');
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
-  const colors = ['#f5b800', '#ffd54f', '#003b73', '#0a58ca', '#ffffff'];
+  const colors = ['#103F79', '#F3B229', '#FFFFFF'];
   const pieces = Array.from({ length: 120 }, () => ({
     x: Math.random() * canvas.width,
     y: -20 - Math.random() * canvas.height * 0.4,
