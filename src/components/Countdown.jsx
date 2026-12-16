@@ -60,12 +60,9 @@ export default function Countdown({ targetDate }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="countdown-head">
-        <span className="pulse-dot" aria-hidden="true" />
-        <span className="countdown-label">
-          {time.expired ? 'INSCRIPCIÓN FINALIZADA' : 'EL SORTEO CIERRA EN'}
-        </span>
-      </div>
+      <span className="countdown-label">
+        {time.expired ? 'INSCRIPCIÓN FINALIZADA' : 'CIERRE DEL SORTEO'}
+      </span>
 
       <div className="countdown-grid">
         {units.map((u, idx) => (

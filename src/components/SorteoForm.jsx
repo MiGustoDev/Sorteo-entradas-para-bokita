@@ -245,6 +245,15 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                 <span>COMPARTIR POR WHATSAPP</span>
               </a>
 
+              <a
+                href="https://www.instagram.com/migustoar/?hl=es"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-instagram-follow"
+              >
+                Seguir a @migustoar en Instagram
+              </a>
+
               <button type="button" className="btn-text-subtle" onClick={handleReset}>
                 Registrar otro DNI
               </button>
