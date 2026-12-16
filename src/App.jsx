@@ -297,6 +297,9 @@ export default function App() {
               <p className="footer-sub">
                 Promoción sin obligación de compra · Válida en Argentina para mayores de 18 años.
               </p>
+              <p className="footer-sub">
+                Desarrollado por el Departamento de Sistemas de Mi Gusto.
+              </p>
             </div>
           </div>
 

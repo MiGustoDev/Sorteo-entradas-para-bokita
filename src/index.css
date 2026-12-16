@@ -221,7 +221,7 @@ body {
 .stadium-watermark {
   position: absolute;
   top: 24px;
-  left: -40px;
+  left: 4px;
   font-family: var(--font-display);
   font-weight: 900;
   font-size: clamp(6rem, 15vw, 13rem);
@@ -640,7 +640,13 @@ body {
 
 .req {
   color: var(--gold);
-  font-weight: 800;
+  font-weight: 900;
+}
+
+.opt-tag {
+  font-weight: 500;
+  color: var(--ink-muted);
+  font-size: 0.76rem;
 }
 
 .field input {
@@ -682,24 +688,25 @@ body {
   align-self: flex-start;
 }
 
-/* Zona Quick Pills */
+/* Zona Quick Tiles */
 .zona-pills {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
 .zona-pill {
-  padding: 8px 13px;
-  border-radius: 999px;
+  padding: 9px 10px;
+  border-radius: 8px;
   border: 1.5px solid var(--ink-border);
   background: var(--white);
   color: var(--navy);
   font-family: inherit;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  text-align: center;
   cursor: pointer;
-  transition: background-color 0.18s, border-color 0.18s, transform 0.12s;
+  transition: background-color 0.18s, border-color 0.18s, color 0.18s;
 }
 
 .zona-pill:hover {

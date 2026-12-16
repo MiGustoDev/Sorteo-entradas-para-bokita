@@ -58,9 +58,8 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     if (dniLen >= 7 && dniLen <= 8) completed++;
     if (form.whatsapp.replace(/\D/g, '').length >= 8) completed++;
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) completed++;
-    if (form.zona) completed++;
     if (form.bases) completed++;
-    return Math.round((completed / 6) * 100);
+    return Math.round((completed / 5) * 100);
   }, [form]);
 
   function handleChange(e) {
@@ -76,10 +75,10 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
   }
 
   function handleSelectZona(zona) {
-    setForm((prev) => ({ ...prev, zona }));
-    if (errors.zona) {
-      setErrors((prev) => ({ ...prev, zona: '' }));
-    }
+    setForm((prev) => ({
+      ...prev,
+      zona: prev.zona === zona ? '' : zona,
+    }));
   }
 
   function validate(data) {
@@ -106,10 +105,6 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
       nextErrors.email = 'Ingresá un correo electrónico válido.';
     }
 
-    if (!data.zona) {
-      nextErrors.zona = 'Seleccioná tu zona.';
-    }
-
     if (!data.bases) {
       nextErrors.bases = 'Debés aceptar las Bases y Condiciones.';
     }
@@ -126,7 +121,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
       dni: form.dni.replace(/\D/g, ''),
       whatsapp: form.whatsapp.trim(),
       email: form.email.trim().toLowerCase(),
-      zona: form.zona,
+      zona: form.zona || 'No especificada',
       bases: form.bases,
       codigo: generateCode(),
       fechaRegistro: new Date().toISOString(),
@@ -288,7 +283,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                     name="nombre"
                     value={form.nombre}
                     onChange={handleChange}
-                    placeholder="Ej: Juan Pérez"
+                    placeholder="Ingresar nombre y apellido"
                     autoComplete="name"
                     required
                   />
@@ -308,7 +303,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                     inputMode="numeric"
                     value={form.dni}
                     onChange={handleChange}
-                    placeholder="38123456"
+                    placeholder="Ingresar DNI"
                     maxLength={10}
                     required
                   />
@@ -325,7 +320,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                     name="whatsapp"
                     value={form.whatsapp}
                     onChange={handleChange}
-                    placeholder="11 5555-1234"
+                    placeholder="Ingresar teléfono"
                     autoComplete="tel"
                     required
                   />
@@ -344,7 +339,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                     name="email"
                     value={form.email}
                     onChange={handleChange}
-                    placeholder="tuemail@ejemplo.com"
+                    placeholder="Ingresar correo electrónico"
                     autoComplete="email"
                     required
                   />
@@ -353,9 +348,9 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
               </div>
 
               <div className="form-row">
-                <div className={`field ${errors.zona ? 'has-error' : ''}`}>
+                <div className="field">
                   <span className="field-label">
-                    Zona / Localidad <span className="req">*</span>
+                    Zona / Localidad <span className="opt-tag">(opcional)</span>
                   </span>
                   <div className="zona-pills" role="radiogroup" aria-label="Zona o Localidad">
                     {ZONAS.map((z) => (
@@ -371,7 +366,6 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                       </button>
                     ))}
                   </div>
-                  {errors.zona && <span className="error-msg">{errors.zona}</span>}
                 </div>
               </div>
 
