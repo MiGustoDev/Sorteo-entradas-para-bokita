@@ -1,27 +1,29 @@
-/* =========================================
-   MI GUSTO × BOCA JUNIORS — LANDING SORTEO
-   ========================================= */
+/* =========================================================
+   MI GUSTO × BOCA JUNIORS — SISTEMA 60 / 30 / 10
+   60% #103F79 (Azul Boca)
+   30% #FFFFFF (Blanco)
+   10% #F3B229 (Oro Boca)
+   ========================================================= */
 
 :root {
-  --bg-dark: #060d1c;
-  --bg-card: rgba(11, 22, 44, 0.82);
-  --bg-input: rgba(7, 15, 31, 0.85);
-  --boca-blue: #003b73;
-  --boca-blue-bright: #0a58ca;
-  --gold: #f5b800;
-  --gold-light: #ffd54f;
-  --gold-dark: #c99200;
-  --text-main: #f8fafc;
-  --text-muted: #9fb0cc;
-  --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-gold: rgba(245, 184, 0, 0.35);
-  --danger: #ff5c72;
-  --radius-lg: 20px;
+  --navy: #103F79;
+  --white: #FFFFFF;
+  --gold: #F3B229;
+
+  --navy-surface: rgba(255, 255, 255, 0.06);
+  --navy-border: rgba(255, 255, 255, 0.16);
+  --navy-muted: rgba(255, 255, 255, 0.78);
+  --ink-muted: rgba(16, 63, 121, 0.72);
+  --ink-border: rgba(16, 63, 121, 0.18);
+
+  --radius-lg: 22px;
   --radius-md: 12px;
-  --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --shadow-elevated: 0 28px 64px rgba(7, 26, 52, 0.42);
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -33,48 +35,12 @@ html {
 
 body {
   font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  background-color: var(--bg-dark);
-  color: var(--text-main);
-  line-height: 1.55;
+  background-color: var(--navy);
+  color: var(--white);
+  line-height: 1.5;
   min-height: 100vh;
   overflow-x: hidden;
-  position: relative;
-}
-
-.bg-glow {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(120px);
-  pointer-events: none;
-  z-index: -2;
-}
-
-.bg-glow-blue {
-  width: 560px;
-  height: 560px;
-  background: rgba(0, 59, 115, 0.55);
-  top: -160px;
-  left: -140px;
-}
-
-.bg-glow-gold {
-  width: 460px;
-  height: 460px;
-  background: rgba(245, 184, 0, 0.16);
-  bottom: -120px;
-  right: -120px;
-}
-
-.bg-grid {
-  position: fixed;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(circle at 50% 25%, black 35%, transparent 85%);
-  pointer-events: none;
-  z-index: -1;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -84,12 +50,68 @@ body {
   padding: 0 24px;
 }
 
-/* Header */
+/* =========================================================
+   TOP KINETIC MARQUEE (10% Gold Accent)
+   ========================================================= */
+.top-marquee {
+  background-color: var(--gold);
+  color: var(--navy);
+  overflow: hidden;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--navy);
+  padding: 8px 0;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.marquee-track {
+  display: inline-flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.top-marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: inline-block;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
 .site-header {
-  padding: 20px 0;
-  border-bottom: 1px solid var(--border-subtle);
-  background: rgba(6, 13, 28, 0.7);
-  backdrop-filter: blur(12px);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--navy-border);
+  background: rgba(16, 63, 121, 0.92);
+  backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -103,7 +125,7 @@ body {
 }
 
 .brand-logo {
-  height: 42px;
+  height: 40px;
   width: auto;
   display: block;
   filter: brightness(0) invert(1);
@@ -113,12 +135,12 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(245, 184, 0, 0.12);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-light);
-  font-size: 0.78rem;
+  background: var(--navy-surface);
+  border: 1px solid var(--navy-border);
+  color: var(--white);
+  font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -128,19 +150,53 @@ body {
   height: 8px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 0 0 rgba(245, 184, 0, 0.7);
+  box-shadow: 0 0 0 0 rgba(243, 178, 41, 0.75);
   animation: pulse 1.8s infinite;
+  flex-shrink: 0;
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(245, 184, 0, 0.7); }
-  70% { box-shadow: 0 0 0 10px rgba(245, 184, 0, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(245, 184, 0, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(243, 178, 41, 0.75);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(243, 178, 41, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(243, 178, 41, 0);
+  }
 }
 
-/* Hero Section */
+/* =========================================================
+   MAIN & WATERMARK
+   ========================================================= */
+.page-main {
+  position: relative;
+  overflow-x: clip;
+}
+
+.stadium-watermark {
+  position: absolute;
+  top: 24px;
+  left: -40px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(6rem, 15vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.04);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
 .hero {
-  padding: 48px 0 72px;
+  position: relative;
+  z-index: 1;
+  padding: 44px 0 64px;
 }
 
 .hero-grid {
@@ -154,11 +210,11 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--gold-light);
-  margin-bottom: 16px;
+  color: var(--gold);
+  margin-bottom: 14px;
 }
 
 .stripe-gold {
@@ -171,216 +227,360 @@ body {
 
 .hero-title {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(3.4rem, 6.2vw, 5.4rem);
-  line-height: 0.94;
+  font-size: clamp(3.5rem, 6.4vw, 5.6rem);
+  line-height: 0.92;
   letter-spacing: 0.02em;
-  margin-bottom: 20px;
+  color: var(--white);
+  margin-bottom: 18px;
+}
+
+.title-line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.title-line {
+  display: block;
 }
 
 .text-gold {
   color: var(--gold);
 }
 
-.text-boca {
-  background: linear-gradient(180deg, #ffffff 15%, #7ab8ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 .hero-subtitle {
-  font-size: 1.08rem;
-  color: var(--text-muted);
-  max-width: 520px;
+  font-size: 1.05rem;
+  color: var(--navy-muted);
+  max-width: 500px;
   margin-bottom: 28px;
 }
 
-.hero-subtitle strong {
-  color: var(--text-main);
+/* =========================================================
+   INTERACTIVE 3D TICKET PASS
+   ========================================================= */
+.ticket-stage {
+  perspective: 1100px;
+  margin-bottom: 24px;
 }
 
-/* Ticket Preview Card */
-.ticket-preview {
+.ticket-pass {
+  position: relative;
   display: flex;
   align-items: stretch;
-  background: linear-gradient(135deg, rgba(0, 59, 115, 0.85) 0%, rgba(7, 23, 54, 0.95) 100%);
-  border: 1px solid var(--border-gold);
+  background: var(--white);
+  color: var(--navy);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  margin-bottom: 28px;
-  position: relative;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-elevated);
+  border: 2px solid var(--gold);
+  will-change: transform;
 }
 
-.ticket-preview::before {
-  content: '';
+.ticket-shimmer {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold));
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(243, 178, 41, 0.22) 48%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  animation: ticket-sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
 }
 
-.ticket-left {
+@keyframes ticket-sweep {
+  0%,
+  65% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+.ticket-notch {
+  position: absolute;
+  right: 162px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--navy);
+  z-index: 3;
+}
+
+.ticket-notch-top {
+  top: -11px;
+}
+
+.ticket-notch-bottom {
+  bottom: -11px;
+}
+
+.ticket-main {
   flex: 1;
   padding: 22px 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.ticket-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
 .ticket-tag {
   display: inline-block;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: var(--bg-dark);
+  color: var(--navy);
   background: var(--gold);
-  padding: 3px 9px;
+  padding: 4px 10px;
   border-radius: 6px;
-  margin-bottom: 8px;
+}
+
+.ticket-edition {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
 }
 
 .ticket-qty {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 2.35rem;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  color: #fff;
+  font-size: 2.6rem;
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  color: var(--navy);
   margin-bottom: 6px;
 }
 
 .ticket-desc {
   font-size: 0.88rem;
-  color: #c7d7ef;
+  font-weight: 500;
+  color: var(--ink-muted);
+  margin-bottom: 12px;
 }
 
-.ticket-divider {
+.ticket-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--navy);
+}
+
+.ticket-perforation {
   width: 2px;
-  border-left: 2px dashed rgba(245, 184, 0, 0.45);
+  border-left: 2px dashed rgba(16, 63, 121, 0.28);
   margin: 14px 0;
 }
 
-.ticket-right {
-  width: 155px;
-  padding: 20px 16px;
+.ticket-stub {
+  width: 170px;
+  padding: 18px 16px;
+  background: var(--gold);
+  color: var(--navy);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: rgba(245, 184, 0, 0.08);
-  gap: 6px;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
 }
 
-.ticket-stars {
-  color: var(--gold);
-  font-size: 0.9rem;
-  letter-spacing: 2px;
+.ticket-bonus-label {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
 }
 
-.ticket-brand {
+.ticket-bonus-qty {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.45rem;
-  letter-spacing: 0.08em;
-  color: var(--gold-light);
+  font-size: 1.95rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
 }
 
-.ticket-bonus {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.12);
-  padding: 4px 8px;
-  border-radius: 999px;
+.ticket-bonus-brand {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
 }
 
-/* Countdown */
+.ticket-barcode {
+  width: 100%;
+  max-width: 112px;
+  height: 22px;
+  fill: var(--navy);
+  opacity: 0.85;
+}
+
+/* =========================================================
+   COUNTDOWN (Rolling Numbers)
+   ========================================================= */
 .countdown-box {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle);
+  background: var(--navy-surface);
+  border: 1px solid var(--navy-border);
   border-radius: var(--radius-md);
-  padding: 16px 20px;
+  padding: 14px 18px;
   display: inline-flex;
   flex-direction: column;
   gap: 10px;
 }
 
+.countdown-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .countdown-label {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.14em;
-  color: var(--text-muted);
+  color: var(--white);
 }
 
 .countdown-grid {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+}
+
+.cd-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .cd-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 52px;
-  background: rgba(0, 59, 115, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-width: 54px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--navy-border);
   border-radius: 10px;
   padding: 8px 6px;
 }
 
+.cd-num-wrap {
+  display: block;
+  height: 30px;
+  overflow: hidden;
+}
+
 .cd-num {
+  display: block;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 1.85rem;
+  font-size: 1.9rem;
   line-height: 1;
-  color: var(--gold-light);
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 
 .cd-unit {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--text-muted);
+  color: var(--navy-muted);
 }
 
 .cd-sep {
   font-weight: 800;
   color: var(--gold);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
 
-/* Form Card */
+/* =========================================================
+   FORM CARD (30% White Surface — High Contrast CRO)
+   ========================================================= */
 .form-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-gold);
+  position: relative;
+  background: var(--white);
+  color: var(--navy);
   border-radius: var(--radius-lg);
-  padding: 32px;
-  box-shadow: var(--shadow-card);
-  backdrop-filter: blur(18px);
+  padding: 30px 30px 26px;
+  box-shadow: var(--shadow-elevated);
+  overflow: hidden;
+}
+
+.form-progress-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: rgba(16, 63, 121, 0.1);
+}
+
+.form-progress-bar {
+  height: 100%;
+  background: var(--gold);
 }
 
 .form-header {
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
-.form-header h2 {
-  font-size: 1.6rem;
-  font-weight: 800;
+.form-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 6px;
 }
 
+.form-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--navy);
+  background: var(--gold);
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.form-pct {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.25rem;
+  color: var(--navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.form-header h2 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
 .form-header p {
-  font-size: 0.92rem;
-  color: var(--text-muted);
+  font-size: 0.9rem;
+  color: var(--ink-muted);
 }
 
 .form-row {
-  margin-bottom: 16px;
+  margin-bottom: 15px;
 }
 
 .form-row.two-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 12px;
 }
 
 .field {
@@ -389,58 +589,93 @@ body {
   gap: 6px;
 }
 
-.field label {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: #dbe6f6;
+.field label,
+.field-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
 }
 
 .req {
   color: var(--gold);
+  font-weight: 800;
 }
 
-.field input,
-.field select {
+.field input {
   width: 100%;
   padding: 12px 14px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: var(--bg-input);
-  color: var(--text-main);
+  border: 1.5px solid var(--ink-border);
+  background: var(--white);
+  color: var(--navy);
   font-family: inherit;
   font-size: 0.95rem;
+  font-weight: 500;
   transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
 }
 
 .field input::placeholder {
-  color: #647899;
+  color: rgba(16, 63, 121, 0.42);
 }
 
-.field input:focus,
-.field select:focus {
+.field input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(243, 178, 41, 0.35);
+}
+
+.field.has-error input {
   border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(245, 184, 0, 0.18);
-}
-
-.field.has-error input,
-.field.has-error select {
-  border-color: var(--danger);
+  background: rgba(243, 178, 41, 0.08);
 }
 
 .error-msg {
   font-size: 0.78rem;
-  color: var(--danger);
-  min-height: 16px;
-  display: block;
+  font-weight: 700;
+  color: var(--navy);
+  background: rgba(243, 178, 41, 0.24);
+  padding: 4px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  align-self: flex-start;
+}
+
+/* Zona Quick Pills */
+.zona-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zona-pill {
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-border);
+  background: var(--white);
+  color: var(--navy);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s, border-color 0.18s, transform 0.12s;
+}
+
+.zona-pill:hover {
+  border-color: var(--navy);
+}
+
+.zona-pill.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
 }
 
 .checkbox-field {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.84rem;
-  color: var(--text-muted);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
   cursor: pointer;
 }
 
@@ -448,7 +683,7 @@ body {
   width: 18px;
   height: 18px;
   margin-top: 2px;
-  accent-color: var(--gold);
+  accent-color: var(--navy);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -456,46 +691,64 @@ body {
 .link-btn {
   background: none;
   border: none;
-  color: var(--gold-light);
+  color: var(--navy);
   font: inherit;
-  font-weight: 600;
+  font-weight: 800;
   text-decoration: underline;
   cursor: pointer;
   padding: 0;
 }
 
-.link-btn:hover {
-  color: #fff;
+.link-btn-light {
+  color: var(--white);
 }
 
+.link-btn:hover {
+  opacity: 0.8;
+}
+
+/* Primary CTA Button (10% Gold) */
 .btn-submit {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   padding: 15px 20px;
   border: none;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--gold) 0%, #ffcf33 100%);
-  color: #061024;
+  background: var(--gold);
+  color: var(--navy);
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  text-decoration: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s;
-  box-shadow: 0 10px 28px rgba(245, 184, 0, 0.32);
+  box-shadow: 0 10px 24px rgba(16, 63, 121, 0.2);
 }
 
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 34px rgba(245, 184, 0, 0.45);
-  filter: brightness(1.04);
+.btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.45),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
 }
 
-.btn-submit:active {
-  transform: translateY(0);
+.btn-submit:hover .btn-shine {
+  left: 140%;
 }
 
 .btn-submit.loading {
@@ -507,8 +760,8 @@ body {
   display: none;
   width: 18px;
   height: 18px;
-  border: 2.5px solid rgba(6, 16, 36, 0.3);
-  border-top-color: #061024;
+  border: 2.5px solid rgba(16, 63, 121, 0.25);
+  border-top-color: var(--navy);
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
 }
@@ -518,178 +771,270 @@ body {
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .form-footnote {
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
   margin-top: 14px;
 }
 
-/* Success State */
-.success-state {
-  text-align: center;
-  padding: 12px 4px;
+.form-footnote svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
 }
 
-.success-icon {
-  font-size: 3.2rem;
-  margin-bottom: 10px;
+/* =========================================================
+   SUCCESS STATE
+   ========================================================= */
+.success-state {
+  text-align: center;
+  padding: 10px 4px 6px;
+}
+
+.success-badge-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.success-badge-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.success-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
 }
 
 .success-state h2 {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 2.4rem;
-  letter-spacing: 0.04em;
-  color: var(--gold-light);
+  font-size: 2.5rem;
+  letter-spacing: 0.03em;
+  color: var(--navy);
+  line-height: 1;
   margin-bottom: 6px;
 }
 
 .success-name {
-  font-size: 1.02rem;
-  margin-bottom: 20px;
+  font-size: 1rem;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.success-name strong {
+  color: var(--navy);
 }
 
 .ticket-code-box {
-  background: rgba(0, 59, 115, 0.45);
-  border: 1.5px dashed var(--gold);
+  background: var(--navy);
+  color: var(--white);
+  border: 2px dashed var(--gold);
   border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 18px;
+  padding: 18px 16px;
+  margin-bottom: 16px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 6px;
 }
 
 .code-label {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--text-muted);
+  color: var(--navy-muted);
 }
 
 .code-value {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 2.2rem;
+  font-size: 2.3rem;
   letter-spacing: 0.1em;
-  color: #fff;
+  color: var(--gold);
+}
+
+.btn-copy-code {
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--navy-border);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-copy-code:hover {
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .success-info {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 22px;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin-bottom: 20px;
 }
 
 .success-actions {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
-.btn-whatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 18px;
-  border-radius: 12px;
-  background: #25d366;
-  color: #052110;
-  font-weight: 800;
-  text-decoration: none;
-  font-size: 0.95rem;
-  transition: filter 0.2s;
-}
-
-.btn-whatsapp:hover {
-  filter: brightness(1.08);
-}
-
-.btn-secondary {
-  padding: 12px 16px;
-  border-radius: 12px;
-  border: 1px solid var(--border-subtle);
-  background: transparent;
-  color: var(--text-muted);
+.btn-text-subtle {
+  background: none;
+  border: none;
+  color: var(--ink-muted);
   font-family: inherit;
+  font-size: 0.82rem;
   font-weight: 600;
+  text-decoration: underline;
   cursor: pointer;
 }
 
-.btn-secondary:hover {
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.28);
+.btn-text-subtle:hover {
+  color: var(--navy);
 }
 
-/* Steps Section */
-.steps-section {
-  padding: 56px 0 80px;
-  border-top: 1px solid var(--border-subtle);
+/* =========================================================
+   BENTO GRID SECTION
+   ========================================================= */
+.bento-section {
+  position: relative;
+  z-index: 1;
+  padding: 40px 0 84px;
+  border-top: 1px solid var(--navy-border);
 }
 
 .section-header {
-  text-align: center;
-  margin-bottom: 36px;
+  margin-bottom: 32px;
 }
 
 .section-kicker {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   color: var(--gold);
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .section-header h2 {
-  font-size: clamp(1.7rem, 3vw, 2.3rem);
-  font-weight: 800;
-}
-
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-}
-
-.step-card {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 28px 24px;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.step-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-gold);
-}
-
-.step-num {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 2.4rem;
-  color: var(--gold);
+  font-size: clamp(2.1rem, 4vw, 3rem);
+  letter-spacing: 0.03em;
+  color: var(--white);
   line-height: 1;
-  margin-bottom: 12px;
 }
 
-.step-card h3 {
-  font-size: 1.15rem;
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 20px;
+}
+
+.bento-card {
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+}
+
+.bento-card-white {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.bento-card-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.bento-card-navy {
+  background: var(--navy-surface);
+  border: 1px solid var(--navy-border);
+  color: var(--white);
+}
+
+.bento-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.bento-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.bento-tag-navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.bento-tag-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.bento-big-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.2rem;
+  line-height: 0.85;
+  letter-spacing: 0.02em;
+}
+
+.bento-card h3 {
+  font-size: 1.22rem;
+  font-weight: 800;
   margin-bottom: 8px;
 }
 
-.step-card p {
+.bento-card p {
   font-size: 0.92rem;
-  color: var(--text-muted);
+  opacity: 0.85;
 }
 
-/* Footer */
+/* =========================================================
+   FOOTER
+   ========================================================= */
 .site-footer {
-  border-top: 1px solid var(--border-subtle);
-  padding: 28px 0;
-  background: rgba(4, 9, 20, 0.85);
+  border-top: 1px solid var(--navy-border);
+  padding: 26px 0;
+  background: var(--navy);
 }
 
 .footer-inner {
@@ -708,21 +1053,29 @@ body {
 }
 
 .footer-logo {
-  height: 30px;
+  height: 28px;
   filter: brightness(0) invert(1);
-  opacity: 0.9;
 }
 
 .footer-brand p {
   font-size: 0.84rem;
-  color: var(--text-muted);
+  color: var(--navy-muted);
 }
 
-/* Modal */
+/* =========================================================
+   STICKY MOBILE CTA BAR
+   ========================================================= */
+.sticky-mobile-cta {
+  display: none;
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(2, 6, 15, 0.78);
+  background: rgba(16, 63, 121, 0.82);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -734,32 +1087,34 @@ body {
 .modal-box {
   width: 100%;
   max-width: 560px;
-  background: #0d1a33;
-  border: 1px solid var(--border-gold);
+  background: var(--white);
+  color: var(--navy);
+  border: 2px solid var(--gold);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-elevated);
 }
 
 .modal-header {
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--border-subtle);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--ink-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
+.modal-header h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
 .modal-close {
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--navy);
   font-size: 1.8rem;
   line-height: 1;
   cursor: pointer;
-}
-
-.modal-close:hover {
-  color: #fff;
 }
 
 .modal-body {
@@ -770,12 +1125,16 @@ body {
   flex-direction: column;
   gap: 12px;
   font-size: 0.9rem;
-  color: #cdd9ec;
+  color: var(--ink-muted);
+}
+
+.modal-body strong {
+  color: var(--navy);
 }
 
 .modal-footer {
   padding: 16px 24px;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--ink-border);
 }
 
 #confetti-canvas {
@@ -787,51 +1146,97 @@ body {
   z-index: 90;
 }
 
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
 @media (max-width: 960px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 34px;
   }
 
-  .steps-grid {
+  .bento-grid {
     grid-template-columns: 1fr;
+  }
+
+  .sticky-mobile-cta {
+    display: block;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+  }
+
+  .sticky-cta-btn {
+    width: 100%;
+    padding: 14px 20px;
+    border-radius: 999px;
+    border: 2px solid var(--navy);
+    background: var(--gold);
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 12px 28px rgba(7, 26, 52, 0.45);
+    cursor: pointer;
+  }
+
+  .sticky-cta-btn svg {
+    width: 18px;
+    height: 18px;
   }
 }
 
 @media (max-width: 560px) {
+  .hero {
+    padding: 32px 0 48px;
+  }
+
   .header-badge {
     font-size: 0.68rem;
     padding: 6px 10px;
   }
 
   .brand-logo {
-    height: 34px;
+    height: 32px;
   }
 
   .form-card {
-    padding: 22px 18px;
+    padding: 24px 18px 22px;
   }
 
   .form-row.two-cols {
     grid-template-columns: 1fr;
   }
 
-  .ticket-preview {
+  .ticket-pass {
     flex-direction: column;
   }
 
-  .ticket-divider {
+  .ticket-notch {
+    display: none;
+  }
+
+  .ticket-perforation {
     width: auto;
     height: 2px;
     border-left: none;
-    border-top: 2px dashed rgba(245, 184, 0, 0.45);
+    border-top: 2px dashed rgba(16, 63, 121, 0.25);
     margin: 0 18px;
   }
 
-  .ticket-right {
+  .ticket-stub {
     width: 100%;
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 14px 20px;
+    padding: 14px 18px;
+  }
+
+  .ticket-barcode {
+    display: none;
   }
 }

@@ -1,5 +1,13 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import Countdown from './components/Countdown.jsx';
+import TicketPass from './components/TicketPass.jsx';
 import SorteoForm from './components/SorteoForm.jsx';
 import BasesModal from './components/BasesModal.jsx';
 import { launchConfetti } from './utils/confetti.js';
@@ -7,25 +15,76 @@ import { launchConfetti } from './utils/confetti.js';
 const SORTEO_END_DATE =
   import.meta.env.VITE_SORTEO_END_DATE || '2026-12-23T23:59:59-03:00';
 
+const MARQUEE_ITEMS = [
+  'MI GUSTO × BOCA JUNIORS',
+  'SORTEO OFICIAL',
+  '4 PLATEAS EN LA BOMBONERA',
+  '+1 DOCENA DE EMPANADAS',
+  'SIN OBLIGACIÓN DE COMPRA',
+];
+
+const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
+
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [basesAcceptSignal, setBasesAcceptSignal] = useState(0);
+  const [showStickyCta, setShowStickyCta] = useState(false);
   const confettiRef = useRef(null);
+  const formSectionRef = useRef(null);
 
   const sorteoEndDate = useMemo(() => new Date(SORTEO_END_DATE), []);
+
+  const { scrollY } = useScroll();
+  const watermarkX = useTransform(scrollY, [0, 800], [0, -90]);
+
+  useEffect(() => {
+    function onScroll() {
+      if (!formSectionRef.current) return;
+      const rect = formSectionRef.current.getBoundingClientRect();
+      setShowStickyCta(rect.bottom < 80);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   function handleAcceptModal() {
     setBasesAcceptSignal((n) => n + 1);
     setModalOpen(false);
   }
 
-  return (
-    <>
-      <div className="bg-glow bg-glow-blue" aria-hidden="true" />
-      <div className="bg-glow bg-glow-gold" aria-hidden="true" />
-      <div className="bg-grid" aria-hidden="true" />
+  function scrollToForm() {
+    formSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const firstInput = formSectionRef.current?.querySelector('input');
+    if (firstInput) {
+      setTimeout(() => firstInput.focus({ preventScroll: true }), 450);
+    }
+  }
 
-      <header className="site-header">
+  return (
+    <MotionConfig reducedMotion="user">
+      {/* Top kinetic ticker */}
+      <div className="top-marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((dup) => (
+            <div className="marquee-group" key={dup}>
+              {MARQUEE_ITEMS.map((item) => (
+                <span className="marquee-item" key={`${dup}-${item}`}>
+                  <span>{item}</span>
+                  <span className="marquee-dot" />
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Header */}
+      <motion.header
+        className="site-header"
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+      >
         <div className="container header-inner">
           <a href="#" className="brand" aria-label="Mi Gusto">
             <img
@@ -35,52 +94,75 @@ export default function App() {
             />
           </a>
           <div className="header-badge">
-            <span className="pulse-dot" />
-            SORTEO OFICIAL · 4 ENTRADAS
+            <span className="pulse-dot" aria-hidden="true" />
+            <span>EDICIÓN XENEIZE · ×4 ENTRADAS</span>
           </div>
         </div>
-      </header>
+      </motion.header>
 
-      <main>
+      <main className="page-main">
+        {/* Stadium watermark */}
+        <motion.div
+          className="stadium-watermark"
+          style={{ x: watermarkX }}
+          aria-hidden="true"
+        >
+          LA BOMBONERA · AZUL Y ORO · LA BOMBONERA
+        </motion.div>
+
+        {/* Hero */}
         <section className="hero">
           <div className="container hero-grid">
             <div className="hero-content">
-              <div className="eyebrow">
-                <span className="stripe-gold" />
-                MI GUSTO TE LLEVA A LA BOMBONERA
-              </div>
+              <motion.div
+                className="eyebrow"
+                initial={{ opacity: 0, x: -12 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT_EXPO }}
+              >
+                <span className="stripe-gold" aria-hidden="true" />
+                <span>MI GUSTO TE LLEVA A LA BOMBONERA</span>
+              </motion.div>
 
               <h1 className="hero-title">
-                GANÁ <span className="text-gold">4 ENTRADAS</span>
-                <br />
-                PARA VER A <span className="text-boca">BOCA</span>
+                <span className="title-line-mask">
+                  <motion.span
+                    className="title-line"
+                    initial={{ y: '105%' }}
+                    animate={{ y: '0%' }}
+                    transition={{ duration: 0.6, delay: 0.12, ease: EASE_OUT_EXPO }}
+                  >
+                    GANÁ <span className="text-gold">4 ENTRADAS</span>
+                  </motion.span>
+                </span>
+                <span className="title-line-mask">
+                  <motion.span
+                    className="title-line"
+                    initial={{ y: '105%' }}
+                    animate={{ y: '0%' }}
+                    transition={{ duration: 0.6, delay: 0.21, ease: EASE_OUT_EXPO }}
+                  >
+                    PARA VER A BOCA
+                  </motion.span>
+                </span>
               </h1>
 
-              <p className="hero-subtitle">
-                Viví la fiesta Xeneize con tus amigos o familia. Completá el formulario en menos de 1 minuto y participá por{' '}
-                <strong>4 plateas</strong> para el próximo partido de local.
-              </p>
+              <motion.p
+                className="hero-subtitle"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.26, ease: EASE_OUT_EXPO }}
+              >
+                Vos, 3 amigos y una docena de empanadas Mi Gusto para la previa.
+                Completá tus datos en 45 segundos y quedás participando.
+              </motion.p>
 
-              <div className="ticket-preview">
-                <div className="ticket-left">
-                  <span className="ticket-tag">PREMIO PRINCIPAL</span>
-                  <div className="ticket-qty">×4 ENTRADAS</div>
-                  <p className="ticket-desc">
-                    Acceso para vos y 3 acompañantes · Estadio Alberto J. Armando
-                  </p>
-                </div>
-                <div className="ticket-divider" aria-hidden="true" />
-                <div className="ticket-right">
-                  <span className="ticket-stars">★★★★★</span>
-                  <span className="ticket-brand">AZUL Y ORO</span>
-                  <span className="ticket-bonus">+ 1 Docena Mi Gusto</span>
-                </div>
-              </div>
+              <TicketPass />
 
               <Countdown targetDate={sorteoEndDate} />
             </div>
 
-            <div className="form-wrapper">
+            <div className="form-wrapper" id="participar" ref={formSectionRef}>
               <SorteoForm
                 onOpenBases={() => setModalOpen(true)}
                 basesAcceptSignal={basesAcceptSignal}
@@ -90,38 +172,96 @@ export default function App() {
           </div>
         </section>
 
-        <section className="steps-section">
+        {/* Bento Grid: El Combo Xeneize */}
+        <section className="bento-section" aria-labelledby="bento-title">
           <div className="container">
-            <div className="section-header">
-              <span className="section-kicker">SÚPER FÁCIL</span>
-              <h2>¿Cómo participar del sorteo?</h2>
-            </div>
+            <motion.div
+              className="section-header"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
+            >
+              <span className="section-kicker">EL PREMIO COMPLETO</span>
+              <h2 id="bento-title">Un solo ganador se lleva todo</h2>
+            </motion.div>
 
-            <div className="steps-grid">
-              <article className="step-card">
-                <div className="step-num">01</div>
-                <h3>Completá tus datos</h3>
+            <motion.div
+              className="bento-grid"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={{
+                hidden: {},
+                visible: { transition: { staggerChildren: 0.1 } },
+              }}
+            >
+              <motion.article
+                className="bento-card bento-card-white bento-featured"
+                variants={{
+                  hidden: { opacity: 0, y: 24 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.55, ease: EASE_OUT_EXPO },
+                  },
+                }}
+              >
+                <div className="bento-top">
+                  <span className="bento-tag bento-tag-navy">PREMIO MAYOR</span>
+                  <span className="bento-big-num">04</span>
+                </div>
+                <h3>Plateas en La Bombonera</h3>
                 <p>
-                  Ingresá tu nombre, DNI, WhatsApp y email en el formulario de arriba. Te lleva menos de un minuto.
+                  Cuatro ubicaciones juntas para vos y 3 acompañantes en el próximo
+                  partido de local de Boca Juniors.
                 </p>
-              </article>
+              </motion.article>
 
-              <article className="step-card">
-                <div className="step-num">02</div>
-                <h3>Recibí tu código</h3>
+              <motion.article
+                className="bento-card bento-card-gold"
+                variants={{
+                  hidden: { opacity: 0, y: 24 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.55, ease: EASE_OUT_EXPO },
+                  },
+                }}
+              >
+                <div className="bento-top">
+                  <span className="bento-tag bento-tag-navy">LA PREVIA</span>
+                  <span className="bento-big-num">+12</span>
+                </div>
+                <h3>1 Docena Mi Gusto</h3>
                 <p>
-                  Al confirmar tu inscripción generamos tu número único de participación para el sorteo oficial.
+                  Empanadas artesanales de tus sabores favoritos para disfrutar antes de
+                  salir a la cancha.
                 </p>
-              </article>
+              </motion.article>
 
-              <article className="step-card">
-                <div className="step-num">03</div>
-                <h3>¡Alentá a Boca!</h3>
+              <motion.article
+                className="bento-card bento-card-navy"
+                variants={{
+                  hidden: { opacity: 0, y: 24 },
+                  visible: {
+                    opacity: 1,
+                    y: 0,
+                    transition: { duration: 0.55, ease: EASE_OUT_EXPO },
+                  },
+                }}
+              >
+                <div className="bento-top">
+                  <span className="bento-tag bento-tag-gold">SORTEO OFICIAL</span>
+                  <span className="bento-big-num">100%</span>
+                </div>
+                <h3>Código único al instante</h3>
                 <p>
-                  Si salís sorteado, te contactamos de inmediato para entregarte tus 4 entradas + previa Mi Gusto.
+                  Al anotarte recibís tu código de participación. Anunciamos al ganador
+                  en redes y lo contactamos por WhatsApp.
                 </p>
-              </article>
-            </div>
+              </motion.article>
+            </motion.div>
           </div>
         </section>
       </main>
@@ -139,7 +279,7 @@ export default function App() {
           <div className="footer-links">
             <button
               type="button"
-              className="link-btn"
+              className="link-btn link-btn-light"
               onClick={() => setModalOpen(true)}
             >
               Bases y Condiciones
@@ -148,6 +288,26 @@ export default function App() {
         </div>
       </footer>
 
+      {/* Sticky Mobile CTA */}
+      <AnimatePresence>
+        {showStickyCta && (
+          <motion.div
+            className="sticky-mobile-cta"
+            initial={{ y: 90, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 90, opacity: 0 }}
+            transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+          >
+            <button type="button" className="sticky-cta-btn" onClick={scrollToForm}>
+              <span>QUIERO MIS 4 ENTRADAS</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
+                <path d="M12 19V5M5 12l7-7 7 7" />
+              </svg>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <BasesModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
@@ -155,6 +315,6 @@ export default function App() {
       />
 
       <canvas id="confetti-canvas" ref={confettiRef} aria-hidden="true" />
-    </>
+    </MotionConfig>
   );
 }

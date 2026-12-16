@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 const STORAGE_KEY = 'mg_sorteo_boca_leads_v1';
-
-// Configurá acá tu webhook de N8N, Make, Google Sheets o API propia.
-// También podés usar VITE_WEBHOOK_URL en un archivo .env
 const WEBHOOK_URL = import.meta.env.VITE_WEBHOOK_URL || '';
+
+const ZONAS = ['CABA', 'GBA Norte', 'GBA Oeste', 'GBA Sur', 'Interior'];
 
 const INITIAL_FORM = {
   nombre: '',
@@ -12,7 +12,6 @@ const INITIAL_FORM = {
   whatsapp: '',
   email: '',
   zona: '',
-  empanada: '',
   bases: false,
 };
 
@@ -44,12 +43,25 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [submittedLead, setSubmittedLead] = useState(null);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (basesAcceptSignal <= 0) return;
     setForm((prev) => ({ ...prev, bases: true }));
     setErrors((prev) => (prev.bases ? { ...prev, bases: '' } : prev));
   }, [basesAcceptSignal]);
+
+  const progress = useMemo(() => {
+    let completed = 0;
+    if (form.nombre.trim().length >= 3) completed++;
+    const dniLen = form.dni.replace(/\D/g, '').length;
+    if (dniLen >= 7 && dniLen <= 8) completed++;
+    if (form.whatsapp.replace(/\D/g, '').length >= 8) completed++;
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) completed++;
+    if (form.zona) completed++;
+    if (form.bases) completed++;
+    return Math.round((completed / 6) * 100);
+  }, [form]);
 
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
@@ -60,6 +72,13 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     setForm((prev) => ({ ...prev, [name]: nextVal }));
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  }
+
+  function handleSelectZona(zona) {
+    setForm((prev) => ({ ...prev, zona }));
+    if (errors.zona) {
+      setErrors((prev) => ({ ...prev, zona: '' }));
     }
   }
 
@@ -108,7 +127,6 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
       whatsapp: form.whatsapp.trim(),
       email: form.email.trim().toLowerCase(),
       zona: form.zona,
-      empanada: form.empanada || 'No especificada',
       bases: form.bases,
       codigo: generateCode(),
       fechaRegistro: new Date().toISOString(),
@@ -127,11 +145,12 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
         });
         if (!res.ok) throw new Error('Error al enviar al servidor');
       } else {
-        await new Promise((r) => setTimeout(r, 600));
+        await new Promise((r) => setTimeout(r, 550));
       }
 
       saveLeadLocally(payload);
       setSubmittedLead(payload);
+      setCopied(false);
       onSuccess?.();
     } catch (err) {
       console.error(err);
@@ -141,213 +160,256 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     }
   }
 
+  async function handleCopyCode() {
+    if (!submittedLead) return;
+    try {
+      await navigator.clipboard.writeText(submittedLead.codigo);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  }
+
   function handleReset() {
     setForm(INITIAL_FORM);
     setErrors({});
     setSubmittedLead(null);
-  }
-
-  if (submittedLead) {
-    const firstName = submittedLead.nombre.split(' ')[0];
-    const shareText = encodeURIComponent(
-      `¡Ya estoy participando en el sorteo de Mi Gusto por 4 entradas para ver a Boca! 🥟💙💛 Sumate vos también acá: ${window.location.href}`
-    );
-
-    return (
-      <div className="form-card">
-        <div className="success-state">
-          <div className="success-icon">🎉</div>
-          <h2>¡YA ESTÁS PARTICIPANDO!</h2>
-          <p className="success-name">
-            Mucha suerte, <strong>{firstName}</strong>.
-          </p>
-          <div className="ticket-code-box">
-            <span className="code-label">TU CÓDIGO DE PARTICIPACIÓN</span>
-            <span className="code-value">{submittedLead.codigo}</span>
-          </div>
-          <p className="success-info">
-            Guardá este código. Anunciaremos al ganador en las redes oficiales de{' '}
-            <strong>Mi Gusto</strong> y te avisaremos por WhatsApp y Email.
-          </p>
-          <div className="success-actions">
-            <a
-              href={`https://wa.me/?text=${shareText}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-whatsapp"
-            >
-              Compartir con amigos por WhatsApp
-            </a>
-            <button type="button" className="btn-secondary" onClick={handleReset}>
-              Registrar otra persona
-            </button>
-          </div>
-        </div>
-      </div>
-    );
+    setCopied(false);
   }
 
   return (
-    <div className="form-card">
-      <div className="form-header">
-        <h2>Participá ahora</h2>
-        <p>Completá tus datos reales. Si ganás, te contactamos por WhatsApp y Email.</p>
+    <motion.div
+      className="form-card"
+      initial={{ opacity: 0, y: 28 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <div className="form-progress-track" aria-hidden="true">
+        <motion.div
+          className="form-progress-bar"
+          initial={{ width: 0 }}
+          animate={{ width: submittedLead ? '100%' : `${progress}%` }}
+          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+        />
       </div>
 
-      <form onSubmit={handleSubmit} noValidate>
-        <div className="form-row">
-          <div className={`field ${errors.nombre ? 'has-error' : ''}`}>
-            <label htmlFor="nombre">
-              Nombre y Apellido <span className="req">*</span>
-            </label>
-            <input
-              type="text"
-              id="nombre"
-              name="nombre"
-              value={form.nombre}
-              onChange={handleChange}
-              placeholder="Ej: Juan Pérez"
-              autoComplete="name"
-              required
-            />
-            <span className="error-msg">{errors.nombre || ''}</span>
-          </div>
-        </div>
+      <AnimatePresence mode="wait">
+        {submittedLead ? (
+          <motion.div
+            key="success"
+            className="success-state"
+            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="success-badge-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
 
-        <div className="form-row two-cols">
-          <div className={`field ${errors.dni ? 'has-error' : ''}`}>
-            <label htmlFor="dni">
-              DNI <span className="req">*</span>
-            </label>
-            <input
-              type="text"
-              id="dni"
-              name="dni"
-              inputMode="numeric"
-              value={form.dni}
-              onChange={handleChange}
-              placeholder="Ej: 38123456"
-              maxLength={10}
-              required
-            />
-            <span className="error-msg">{errors.dni || ''}</span>
-          </div>
+            <span className="success-kicker">INSCRIPCIÓN CONFIRMADA</span>
+            <h2>¡YA ESTÁS ADENTRO!</h2>
+            <p className="success-name">
+              Mucha suerte, <strong>{submittedLead.nombre.split(' ')[0]}</strong>.
+            </p>
 
-          <div className={`field ${errors.whatsapp ? 'has-error' : ''}`}>
-            <label htmlFor="whatsapp">
-              WhatsApp <span className="req">*</span>
-            </label>
-            <input
-              type="tel"
-              id="whatsapp"
-              name="whatsapp"
-              value={form.whatsapp}
-              onChange={handleChange}
-              placeholder="Ej: 11 5555-1234"
-              autoComplete="tel"
-              required
-            />
-            <span className="error-msg">{errors.whatsapp || ''}</span>
-          </div>
-        </div>
+            <div className="ticket-code-box">
+              <span className="code-label">TU CÓDIGO DE PARTICIPACIÓN</span>
+              <span className="code-value">{submittedLead.codigo}</span>
+              <button
+                type="button"
+                className="btn-copy-code"
+                onClick={handleCopyCode}
+              >
+                {copied ? 'Código copiado ✓' : 'Copiar código'}
+              </button>
+            </div>
 
-        <div className="form-row">
-          <div className={`field ${errors.email ? 'has-error' : ''}`}>
-            <label htmlFor="email">
-              Correo electrónico <span className="req">*</span>
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="tuemail@ejemplo.com"
-              autoComplete="email"
-              required
-            />
-            <span className="error-msg">{errors.email || ''}</span>
-          </div>
-        </div>
+            <p className="success-info">
+              Guardá tu código. Anunciaremos al ganador en las redes oficiales de{' '}
+              <strong>Mi Gusto</strong> y te contactaremos por WhatsApp y Email.
+            </p>
 
-        <div className="form-row two-cols">
-          <div className={`field ${errors.zona ? 'has-error' : ''}`}>
-            <label htmlFor="zona">
-              Zona / Localidad <span className="req">*</span>
-            </label>
-            <select
-              id="zona"
-              name="zona"
-              value={form.zona}
-              onChange={handleChange}
-              required
-            >
-              <option value="" disabled>
-                Seleccioná tu zona
-              </option>
-              <option value="CABA">CABA</option>
-              <option value="GBA Norte">GBA Norte</option>
-              <option value="GBA Oeste">GBA Oeste</option>
-              <option value="GBA Sur">GBA Sur</option>
-              <option value="Interior">Interior del país</option>
-            </select>
-            <span className="error-msg">{errors.zona || ''}</span>
-          </div>
+            <div className="success-actions">
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(
+                  `Ya estoy participando en el sorteo de Mi Gusto por 4 entradas para ver a Boca en La Bombonera. Sumate acá: ${window.location.href}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-submit"
+              >
+                <span>COMPARTIR POR WHATSAPP</span>
+              </a>
 
-          <div className="field">
-            <label htmlFor="empanada">Tu sabor favorito</label>
-            <select
-              id="empanada"
-              name="empanada"
-              value={form.empanada}
-              onChange={handleChange}
-            >
-              <option value="">Elegí uno (opcional)</option>
-              <option value="Matambre a la Pizza">Matambre a la Pizza</option>
-              <option value="Vacio y Provolone">Vacío y Provolone</option>
-              <option value="Mexican Pibil Pork">Mexican Pibil Pork</option>
-              <option value="Carne Cortada a Cuchillo">Carne Cortada a Cuchillo</option>
-              <option value="Jamon y Queso">Jamón y Queso</option>
-              <option value="Cheeseburger">Cheeseburger</option>
-              <option value="Otro">Otro sabor</option>
-            </select>
-          </div>
-        </div>
+              <button type="button" className="btn-text-subtle" onClick={handleReset}>
+                Registrar otro DNI
+              </button>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="form"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+          >
+            <div className="form-header">
+              <div className="form-header-top">
+                <span className="form-kicker">ANOTATE EN 45 SEG</span>
+                <span className="form-pct">{progress}%</span>
+              </div>
+              <h2>Participá por las 4 plateas</h2>
+              <p>Completá tus datos reales para validar tu identidad si salís sorteado.</p>
+            </div>
 
-        <div className="form-row">
-          <label className="checkbox-field">
-            <input
-              type="checkbox"
-              id="bases"
-              name="bases"
-              checked={form.bases}
-              onChange={handleChange}
-              required
-            />
-            <span>
-              Acepto las{' '}
-              <button type="button" className="link-btn" onClick={onOpenBases}>
-                Bases y Condiciones
-              </button>{' '}
-              y autorizo a Mi Gusto a contactarme por este sorteo y novedades.
-            </span>
-          </label>
-          <span className="error-msg">{errors.bases || ''}</span>
-        </div>
+            <form onSubmit={handleSubmit} noValidate>
+              <div className="form-row">
+                <div className={`field ${errors.nombre ? 'has-error' : ''}`}>
+                  <label htmlFor="nombre">
+                    Nombre y Apellido <span className="req">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    value={form.nombre}
+                    onChange={handleChange}
+                    placeholder="Ej: Juan Pérez"
+                    autoComplete="name"
+                    required
+                  />
+                  {errors.nombre && <span className="error-msg">{errors.nombre}</span>}
+                </div>
+              </div>
 
-        <button
-          type="submit"
-          className={`btn-submit ${loading ? 'loading' : ''}`}
-          disabled={loading}
-        >
-          <span className="btn-text">QUIERO MIS 4 ENTRADAS</span>
-          <span className="btn-loader" aria-hidden="true" />
-        </button>
+              <div className="form-row two-cols">
+                <div className={`field ${errors.dni ? 'has-error' : ''}`}>
+                  <label htmlFor="dni">
+                    DNI <span className="req">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="dni"
+                    name="dni"
+                    inputMode="numeric"
+                    value={form.dni}
+                    onChange={handleChange}
+                    placeholder="38123456"
+                    maxLength={10}
+                    required
+                  />
+                  {errors.dni && <span className="error-msg">{errors.dni}</span>}
+                </div>
 
-        <p className="form-footnote">
-          🔒 Tus datos están protegidos. Sin obligación de compra.
-        </p>
-      </form>
-    </div>
+                <div className={`field ${errors.whatsapp ? 'has-error' : ''}`}>
+                  <label htmlFor="whatsapp">
+                    WhatsApp <span className="req">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="whatsapp"
+                    name="whatsapp"
+                    value={form.whatsapp}
+                    onChange={handleChange}
+                    placeholder="11 5555-1234"
+                    autoComplete="tel"
+                    required
+                  />
+                  {errors.whatsapp && <span className="error-msg">{errors.whatsapp}</span>}
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className={`field ${errors.email ? 'has-error' : ''}`}>
+                  <label htmlFor="email">
+                    Correo electrónico <span className="req">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder="tuemail@ejemplo.com"
+                    autoComplete="email"
+                    required
+                  />
+                  {errors.email && <span className="error-msg">{errors.email}</span>}
+                </div>
+              </div>
+
+              <div className="form-row">
+                <div className={`field ${errors.zona ? 'has-error' : ''}`}>
+                  <span className="field-label">
+                    Zona / Localidad <span className="req">*</span>
+                  </span>
+                  <div className="zona-pills" role="radiogroup" aria-label="Zona o Localidad">
+                    {ZONAS.map((z) => (
+                      <button
+                        key={z}
+                        type="button"
+                        role="radio"
+                        aria-checked={form.zona === z}
+                        className={`zona-pill ${form.zona === z ? 'active' : ''}`}
+                        onClick={() => handleSelectZona(z)}
+                      >
+                        {z}
+                      </button>
+                    ))}
+                  </div>
+                  {errors.zona && <span className="error-msg">{errors.zona}</span>}
+                </div>
+              </div>
+
+              <div className="form-row">
+                <label className="checkbox-field">
+                  <input
+                    type="checkbox"
+                    id="bases"
+                    name="bases"
+                    checked={form.bases}
+                    onChange={handleChange}
+                    required
+                  />
+                  <span>
+                    Acepto las{' '}
+                    <button type="button" className="link-btn" onClick={onOpenBases}>
+                      Bases y Condiciones
+                    </button>{' '}
+                    y autorizo a Mi Gusto a contactarme por este sorteo.
+                  </span>
+                </label>
+                {errors.bases && <span className="error-msg">{errors.bases}</span>}
+              </div>
+
+              <motion.button
+                type="submit"
+                className={`btn-submit ${loading ? 'loading' : ''}`}
+                disabled={loading}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.985 }}
+              >
+                <span className="btn-shine" aria-hidden="true" />
+                <span className="btn-text">QUIERO MIS 4 ENTRADAS</span>
+                <span className="btn-loader" aria-hidden="true" />
+              </motion.button>
+
+              <p className="form-footnote">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+                <span>Tus datos están protegidos · Sin obligación de compra</span>
+              </p>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
   );
 }
