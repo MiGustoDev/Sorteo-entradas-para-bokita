@@ -8,61 +8,36 @@ const EASE = [0.22, 1, 0.36, 1];
 
 const TIMELINE_STEPS = [
   {
-    num: '01',
-    title: 'Previa en\nMi Gusto',
+    num: '1',
+    title: 'PREVIA EN\nMI GUSTO',
     desc: 'La previa empieza con nosotros.',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M13 6v10a4 4 0 0 1-4 4v14" />
-        <path d="M9 6v7M17 6v7a4 4 0 0 1-4 4" />
-        <path d="M27 6v28M27 6c3.5 0 5 3.5 5 8s-1.5 7-5 7" />
-      </svg>
-    ),
+    iconSrc: '/assets/icono-1-previa.png',
+    iconAlt: 'Reloj de arena',
   },
   {
-    num: '02',
-    title: 'Almuerzo',
+    num: '2',
+    title: 'ALMUERZO\nPACK 3 + BEBIDA',
     desc: 'La mejor comida para un gran día.',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M8 18c0-6 5.4-10 12-10s12 4 12 10H8z" />
-        <path d="M7 22h26M8 26h24" />
-        <path d="M9 26v2a4 4 0 0 0 4 4h14a4 4 0 0 0 4-4v-2" />
-        <circle cx="15" cy="13" r="0.8" fill="currentColor" />
-        <circle cx="21" cy="12" r="0.8" fill="currentColor" />
-        <circle cx="25" cy="14" r="0.8" fill="currentColor" />
-      </svg>
-    ),
+    iconSrc: '/assets/icono-2-almuerzo.png',
+    iconAlt: 'Empanada y bebida',
   },
   {
-    num: '03',
-    title: 'Kit de prensa\nexclusivo',
+    num: '3',
+    title: 'REGALOS\nEXCLUSIVOS',
     desc: 'Viví el evento con un kit especial de recuerdo.',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="11" y="10" width="18" height="24" rx="2" />
-        <path d="M17 10V7a3 3 0 0 1 6 0v3" />
-        <circle cx="20" cy="19" r="3" />
-        <path d="M15 26c1.2-2 8.8-2 10 0" />
-        <line x1="15" y1="30" x2="25" y2="30" />
-      </svg>
-    ),
+    iconSrc: '/assets/icono-3-regalos.png',
+    iconAlt: 'Cajas de regalo',
   },
   {
-    num: '04',
-    title: 'Traslado +\nPlatea Media',
-    desc: 'Nos encargamos del traslado de Mi Gusto a la cancha.',
-    icon: (
-      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="5" y="12" width="30" height="16" rx="3" />
-        <line x1="5" y1="21" x2="35" y2="21" />
-        <line x1="13" y1="12" x2="13" y2="21" />
-        <line x1="21" y1="12" x2="21" y2="21" />
-        <line x1="29" y1="12" x2="29" y2="21" />
-        <circle cx="12" cy="29" r="3" fill="#FFFFFF" />
-        <circle cx="28" cy="29" r="3" fill="#FFFFFF" />
-      </svg>
+    num: '4',
+    title: 'ENTREGA\nDE ENTRADAS',
+    desc: (
+      <>
+        1 entrada con acceso a <strong>Platea Media.</strong>
+      </>
     ),
+    iconSrc: '/assets/icono-4-entradas.png',
+    iconAlt: 'Entradas',
   },
 ];
 
@@ -137,7 +112,7 @@ export default function App() {
         {/* =========================================
             SECCIÓN 2: EXPERIENCIA ÚNICA (TIMELINE)
             ========================================= */}
-        <section id="premio" className="experience-section" aria-labelledby="exp-title">
+        <section id="premio" className="experience-section" aria-label="Detalle del sorteo">
           <div className="ref-container">
             <motion.div
               className="exp-header"
@@ -146,10 +121,11 @@ export default function App() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.5, ease: EASE }}
             >
-              <h2 id="exp-title" className="exp-title">
-                <span className="exp-title-top">Podés ser parte de una</span>
-                <span className="exp-title-main">EXPERIENCIA ÚNICA.</span>
-              </h2>
+              <img
+                src="/assets/titulo-sorteo.png"
+                alt="Sorteamos 4 entradas y una puede ser tuya. Día de partido: Domingo 20/12. Ubicación: Platea Media"
+                className="exp-title-img"
+              />
             </motion.div>
 
             <motion.div
@@ -174,7 +150,9 @@ export default function App() {
                   }}
                 >
                   <div className="timeline-num">{step.num}</div>
-                  <div className="timeline-icon">{step.icon}</div>
+                  <div className="timeline-icon">
+                    <img src={step.iconSrc} alt={step.iconAlt} />
+                  </div>
                   <h3 className="timeline-heading">{step.title}</h3>
                   <span className="timeline-divider" aria-hidden="true" />
                   <p className="timeline-desc">{step.desc}</p>

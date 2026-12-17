@@ -1,14 +1,59 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const STORAGE_KEY = 'mg_sorteo_boca_leads_v1';
 const WEBHOOK_URL = import.meta.env.VITE_WEBHOOK_URL || '';
+
+const SUCURSALES = [
+  'Ballester',
+  'Balvanera',
+  'Barrancas de Belgrano',
+  'Caballito',
+  'Belgrano',
+  'Bella Vista',
+  'Campana',
+  'Cañitas',
+  'Del Viso',
+  'Devoto',
+  'Don Torcuato',
+  'Escobar',
+  'Floresta',
+  'Florida',
+  'Gral. Pacheco',
+  'Hurlingham',
+  'Ituzaingó',
+  'José C. Paz',
+  'Los Polvorines',
+  'Martinez',
+  'Maschwitz',
+  'Mataderos',
+  'Merlo',
+  'Moreno',
+  'Muñiz',
+  'Munro',
+  'Palermo',
+  'Paternal',
+  'Pilar Centro',
+  'Pilar Cruce Derqui',
+  'Puerto Madero',
+  'San Fernando',
+  'San Martin',
+  'San Miguel',
+  'Tigre',
+  'Tortugas Norte',
+  'Villa Adelina',
+  'Villa Crespo',
+  'Villa Urquiza',
+  'Vicente Lopez',
+];
 
 const INITIAL_FORM = {
   nombre: '',
   dni: '',
   telefono: '',
   email: '',
+  sucursal: '',
+  mayorEdad: false,
   bases: false,
 };
 
@@ -41,6 +86,34 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
   const [loading, setLoading] = useState(false);
   const [submittedLead, setSubmittedLead] = useState(null);
   const [copied, setCopied] = useState(false);
+  const [sucursalOpen, setSucursalOpen] = useState(false);
+  const sucursalRef = useRef(null);
+
+  useEffect(() => {
+    if (!sucursalOpen) return;
+    function handleOutside(e) {
+      if (sucursalRef.current && !sucursalRef.current.contains(e.target)) {
+        setSucursalOpen(false);
+      }
+    }
+    function handleKey(e) {
+      if (e.key === 'Escape') setSucursalOpen(false);
+    }
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleKey);
+    };
+  }, [sucursalOpen]);
+
+  function handleSelectSucursal(sucursal) {
+    setForm((prev) => ({ ...prev, sucursal }));
+    setSucursalOpen(false);
+    if (errors.sucursal) {
+      setErrors((prev) => ({ ...prev, sucursal: '' }));
+    }
+  }
 
   useEffect(() => {
     if (basesAcceptSignal <= 0) return;
@@ -84,6 +157,14 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
       nextErrors.email = 'Ingresá un correo electrónico válido.';
     }
 
+    if (!data.sucursal) {
+      nextErrors.sucursal = 'Seleccioná una sucursal.';
+    }
+
+    if (!data.mayorEdad) {
+      nextErrors.mayorEdad = 'Debés confirmar que sos mayor de 18 años.';
+    }
+
     if (!data.bases) {
       nextErrors.bases = 'Debés aceptar los Términos y condiciones.';
     }
@@ -100,6 +181,8 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
       dni: form.dni.replace(/\D/g, ''),
       telefono: form.telefono.trim(),
       email: form.email.trim().toLowerCase(),
+      sucursal: form.sucursal,
+      mayorEdad: form.mayorEdad,
       bases: form.bases,
       codigo: generateCode(),
       fechaRegistro: new Date().toISOString(),
@@ -267,6 +350,80 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                 />
                 {errors.email && <span className="ref-error">{errors.email}</span>}
               </div>
+
+              <div className={`ref-field ref-select-wrap ${errors.sucursal ? 'has-error' : ''}`} ref={sucursalRef}>
+                <button
+                  type="button"
+                  id="sucursal"
+                  className={`ref-select-trigger ${form.sucursal ? '' : 'is-placeholder'} ${sucursalOpen ? 'is-open' : ''}`}
+                  aria-haspopup="listbox"
+                  aria-expanded={sucursalOpen}
+                  aria-label="Sucursal"
+                  onClick={() => setSucursalOpen((o) => !o)}
+                >
+                  <span>{form.sucursal || 'Sucursal'}</span>
+                  <svg
+                    className="ref-select-chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="6 9 12 15 18 9" />
+                  </svg>
+                </button>
+
+                <AnimatePresence>
+                  {sucursalOpen && (
+                    <motion.ul
+                      className="ref-select-menu"
+                      role="listbox"
+                      aria-label="Sucursal"
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.16 }}
+                    >
+                      {SUCURSALES.map((s) => (
+                        <li key={s} role="option" aria-selected={form.sucursal === s}>
+                          <button
+                            type="button"
+                            className={`ref-select-option ${form.sucursal === s ? 'is-selected' : ''}`}
+                            onClick={() => handleSelectSucursal(s)}
+                          >
+                            <span>{s}</span>
+                            {form.sucursal === s && (
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12" />
+                              </svg>
+                            )}
+                          </button>
+                        </li>
+                      ))}
+                    </motion.ul>
+                  )}
+                </AnimatePresence>
+
+                {errors.sucursal && <span className="ref-error">{errors.sucursal}</span>}
+              </div>
+
+              <label className="ref-checkbox">
+                <input
+                  type="checkbox"
+                  id="mayorEdad"
+                  name="mayorEdad"
+                  checked={form.mayorEdad}
+                  onChange={handleChange}
+                  required
+                />
+                <span>Soy mayor de 18 años</span>
+              </label>
+              {errors.mayorEdad && (
+                <span className="ref-error ref-error-block">{errors.mayorEdad}</span>
+              )}
 
               <label className="ref-checkbox">
                 <input
