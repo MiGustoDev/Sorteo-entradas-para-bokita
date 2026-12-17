@@ -126,76 +126,31 @@ export default function App() {
 
       <main className="landing-shell">
         {/* =========================================
-            SECCIÓN 1: HERO SPLIT CON BORDE RASGADO
+            SECCIÓN 1: IMAGEN HERO + BOTÓN ENCIMA
             ========================================= */}
-        <section className="hero-split">
-          <div className="hero-left">
-            <div className="hero-left-inner">
-              <motion.div
-                className="hero-copy"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
-              >
-                <div className="hero-kicker-wrap">
-                  <span className="hero-kicker">SORTEO: EXPERIENCIA EXCLUSIVA</span>
-                  <span className="hero-kicker-line" aria-hidden="true" />
-                </div>
+        <section className="hero-banner">
+          <img
+            src="/assets/IMAGEN%20PRINCIPAL.jpg.jpeg"
+            alt="Sorteo Experiencia Exclusiva - Viví una experiencia MG Lover. Te llevamos a la despedida de una leyenda."
+            className="hero-banner-img"
+          />
 
-                <h1 className="hero-headline">
-                  Viví una
-                  <br />
-                  experiencia
-                  <br />
-                  MG Lover
-                </h1>
-
-                <p className="hero-sub">
-                  Te llevamos a la despedida de una leyenda.
-                </p>
-
-                <motion.button
-                  type="button"
-                  className="btn-pill-gold"
-                  onClick={scrollToForm}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <span>QUIERO PARTICIPAR</span>
-                  <span className="btn-arrow" aria-hidden="true">→</span>
-                </motion.button>
-              </motion.div>
-            </div>
-
-            {/* Borde vertical rasgado (papel cortado) */}
-            <svg
-              className="torn-edge-vertical"
-              viewBox="0 0 44 800"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M0,0 L26,0 L22,22 L30,44 L18,68 L28,92 L20,118 L31,145 L17,172 L29,198 L21,226 L32,254 L19,282 L28,310 L16,338 L30,368 L22,396 L33,425 L18,454 L29,482 L20,512 L31,542 L17,570 L28,600 L21,630 L32,660 L19,690 L29,720 L20,750 L30,776 L24,800 L0,800 Z"
-                fill="#103F79"
-              />
-              <path
-                d="M26,0 L22,22 L30,44 L18,68 L28,92 L20,118 L31,145 L17,172 L29,198 L21,226 L32,254 L19,282 L28,310 L16,338 L30,368 L22,396 L33,425 L18,454 L29,482 L20,512 L31,542 L17,570 L28,600 L21,630 L32,660 L19,690 L29,720 L20,750 L30,776 L24,800 L38,800 L34,772 L40,746 L31,718 L39,688 L30,658 L41,628 L31,598 L39,568 L30,540 L40,510 L32,480 L39,452 L30,422 L42,394 L33,366 L39,336 L29,308 L38,280 L31,252 L40,224 L31,196 L39,170 L29,142 L40,116 L31,90 L38,66 L29,42 L37,20 L34,0 Z"
-                fill="#FFFFFF"
-                opacity="0.92"
-              />
-            </svg>
-          </div>
-
-          {/* Molde / Contenedor para la foto principal de Diseño */}
-          <div className="hero-right">
-            <div className="image-mold image-mold-hero" role="img" aria-label="Espacio reservado para fotografía principal de campaña">
-              <div className="mold-frame">
-                <span className="mold-badge">MOLDE IMAGEN HERO</span>
-                <p className="mold-title">Espacio para fotografía principal</p>
-                <p className="mold-spec">Reemplazar por foto vertical / retrato (ej. 900 × 1000 px)</p>
-              </div>
-            </div>
-          </div>
+          <motion.button
+            type="button"
+            className="hero-banner-cta"
+            onClick={scrollToForm}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.15, ease: EASE }}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.98 }}
+            aria-label="Quiero participar"
+          >
+            <img
+              src="/assets/BOTON%20QUIERO%20PARTICIPAR.png"
+              alt="Quiero participar"
+            />
+          </motion.button>
         </section>
 
         {/* =========================================
@@ -267,37 +222,12 @@ export default function App() {
             SECCIÓN 3: COLLAGE INFERIOR + FORMULARIO
             ========================================= */}
         <section className="bottom-collage" id="participar" ref={formSectionRef}>
-          {/* Borde superior rasgado */}
-          <svg
-            className="torn-edge-horizontal"
-            viewBox="0 0 1440 48"
-            preserveAspectRatio="none"
+          <img
+            src="/assets/IMAGEN%20FINAL.png"
+            alt=""
+            className="bottom-collage-bg"
             aria-hidden="true"
-          >
-            <path
-              d="M0,0 L1440,0 L1440,18 L1390,26 L1340,14 L1290,28 L1235,16 L1185,29 L1130,15 L1075,25 L1020,14 L965,27 L910,16 L855,30 L800,15 L745,26 L690,14 L635,28 L580,17 L525,29 L470,15 L415,27 L360,14 L305,28 L250,16 L195,29 L140,15 L85,27 L35,16 L0,24 Z"
-              fill="#FFFFFF"
-            />
-          </svg>
-
-          {/* Dos moldes de fondo para las imágenes de diseño */}
-          <div className="collage-molds" aria-hidden="true">
-            <div className="image-mold image-mold-product">
-              <div className="mold-frame mold-frame-light">
-                <span className="mold-badge mold-badge-gold">MOLDE IMAGEN IZQUIERDA</span>
-                <p className="mold-title">Espacio para foto de producto</p>
-                <p className="mold-spec">Empanadas Mi Gusto sobre fondo azul</p>
-              </div>
-            </div>
-
-            <div className="image-mold image-mold-stadium">
-              <div className="mold-frame">
-                <span className="mold-badge">MOLDE IMAGEN DERECHA</span>
-                <p className="mold-title">Espacio para foto de estadio / hinchada</p>
-                <p className="mold-spec">Textura blanco y negro / La Bombonera</p>
-              </div>
-            </div>
-          </div>
+          />
 
           <div className="ref-container collage-content">
             <div className="collage-spacer" aria-hidden="true" />

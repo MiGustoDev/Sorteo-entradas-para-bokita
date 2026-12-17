@@ -288,13 +288,16 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
 
               <motion.button
                 type="submit"
-                className={`btn-pill-gold btn-pill-full ${loading ? 'loading' : ''}`}
+                className={`btn-img-cta btn-img-cta-full ${loading ? 'loading' : ''}`}
                 disabled={loading}
-                whileHover={{ scale: 1.01 }}
+                whileHover={{ scale: 1.015 }}
                 whileTap={{ scale: 0.985 }}
+                aria-label="Quiero participar"
               >
-                <span>QUIERO PARTICIPAR</span>
-                <span className="btn-arrow" aria-hidden="true">→</span>
+                <img
+                  src="/assets/BOTON%20QUIERO%20PARTICIPAR.png"
+                  alt="Quiero participar"
+                />
               </motion.button>
 
               <p className="ref-form-footnote">
