@@ -102,25 +102,6 @@ export default function App() {
               className="brand-logo"
             />
           </a>
-          <nav className="header-nav" aria-label="Navegación principal">
-            <button
-              type="button"
-              className="header-link header-link-btn"
-              onClick={() => setModalOpen(true)}
-            >
-              Bases y Condiciones
-            </button>
-            <button
-              type="button"
-              className="header-cta"
-              onClick={scrollToForm}
-            >
-              <span>Participar</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </button>
-          </nav>
         </div>
       </motion.header>
 

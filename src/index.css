@@ -14,8 +14,8 @@
   --ink-muted: #525B6C;
   --border-light: #E2E6EE;
 
-  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: 'Archivo', system-ui, -apple-system, sans-serif;
+  --font-display: 'Archivo', system-ui, sans-serif;
 }
 
 *,
@@ -93,66 +93,6 @@ body {
   filter: brightness(0) invert(1);
 }
 
-.header-nav {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-
-.header-link {
-  color: rgba(255, 255, 255, 0.8);
-  text-decoration: none;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  transition: color 0.18s;
-}
-
-.header-link-btn {
-  background: none;
-  border: none;
-  font-family: inherit;
-  cursor: pointer;
-  padding: 0;
-}
-
-.header-link:hover {
-  color: var(--gold);
-}
-
-.header-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: none;
-  border: none;
-  border-bottom: 2px solid var(--gold);
-  padding: 3px 0;
-  color: var(--gold);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.header-cta svg {
-  width: 15px;
-  height: 15px;
-  transition: transform 0.18s;
-}
-
-.header-cta:hover {
-  color: var(--gold-light);
-  border-bottom-color: var(--gold-light);
-}
-
-.header-cta:hover svg {
-  transform: translateX(3px);
-}
-
 /* =========================================================
    SECCIÓN 1: HERO BANNER (IMAGEN + BOTÓN ENCIMA)
    ========================================================= */
@@ -225,7 +165,9 @@ body {
 }
 
 .btn-img-cta-full {
-  max-width: 100%;
+  display: block;
+  max-width: 260px;
+  margin: 4px auto 0;
 }
 
 .btn-pill-gold {
@@ -846,14 +788,6 @@ body {
 @media (max-width: 560px) {
   .ref-container {
     padding: 0 20px;
-  }
-
-  .header-nav {
-    gap: 14px;
-  }
-
-  .header-link {
-    display: none;
   }
 
   .brand-logo {
