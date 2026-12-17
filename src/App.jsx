@@ -87,6 +87,43 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
+      {/* Header */}
+      <motion.header
+        className="site-header"
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EASE }}
+      >
+        <div className="ref-container header-inner">
+          <a href="#" className="brand" aria-label="Mi Gusto">
+            <img
+              src="/assets/logo-mi-gusto-negro.png"
+              alt="Mi Gusto"
+              className="brand-logo"
+            />
+          </a>
+          <nav className="header-nav" aria-label="Navegación principal">
+            <button
+              type="button"
+              className="header-link header-link-btn"
+              onClick={() => setModalOpen(true)}
+            >
+              Bases
+            </button>
+            <button
+              type="button"
+              className="header-cta"
+              onClick={scrollToForm}
+            >
+              <span>Participar</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </nav>
+        </div>
+      </motion.header>
+
       <main className="landing-shell">
         {/* =========================================
             SECCIÓN 1: HERO SPLIT CON BORDE RASGADO
@@ -94,21 +131,6 @@ export default function App() {
         <section className="hero-split">
           <div className="hero-left">
             <div className="hero-left-inner">
-              <motion.a
-                href="#"
-                className="brand-wrap"
-                aria-label="Mi Gusto"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, ease: EASE }}
-              >
-                <img
-                  src="/assets/logo-mi-gusto-negro.png"
-                  alt="Mi Gusto"
-                  className="hero-logo"
-                />
-              </motion.a>
-
               <motion.div
                 className="hero-copy"
                 initial={{ opacity: 0, y: 18 }}
@@ -179,7 +201,7 @@ export default function App() {
         {/* =========================================
             SECCIÓN 2: EXPERIENCIA ÚNICA (TIMELINE)
             ========================================= */}
-        <section className="experience-section" aria-labelledby="exp-title">
+        <section id="premio" className="experience-section" aria-labelledby="exp-title">
           <div className="ref-container">
             <motion.div
               className="exp-header"
