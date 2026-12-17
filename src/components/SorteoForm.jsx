@@ -1,17 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const STORAGE_KEY = 'mg_sorteo_boca_leads_v1';
 const WEBHOOK_URL = import.meta.env.VITE_WEBHOOK_URL || '';
 
-const ZONAS = ['CABA', 'GBA Norte', 'GBA Oeste', 'GBA Sur', 'Interior'];
-
 const INITIAL_FORM = {
   nombre: '',
   dni: '',
-  whatsapp: '',
+  telefono: '',
   email: '',
-  zona: '',
   bases: false,
 };
 
@@ -51,17 +48,6 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     setErrors((prev) => (prev.bases ? { ...prev, bases: '' } : prev));
   }, [basesAcceptSignal]);
 
-  const progress = useMemo(() => {
-    let completed = 0;
-    if (form.nombre.trim().length >= 3) completed++;
-    const dniLen = form.dni.replace(/\D/g, '').length;
-    if (dniLen >= 7 && dniLen <= 8) completed++;
-    if (form.whatsapp.replace(/\D/g, '').length >= 8) completed++;
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) completed++;
-    if (form.bases) completed++;
-    return Math.round((completed / 5) * 100);
-  }, [form]);
-
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
     let nextVal = type === 'checkbox' ? checked : value;
@@ -72,13 +58,6 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
-  }
-
-  function handleSelectZona(zona) {
-    setForm((prev) => ({
-      ...prev,
-      zona: prev.zona === zona ? '' : zona,
-    }));
   }
 
   function validate(data) {
@@ -95,9 +74,9 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
       nextErrors.dni = 'Este DNI ya está registrado en el sorteo.';
     }
 
-    const phoneClean = data.whatsapp.replace(/\D/g, '');
+    const phoneClean = data.telefono.replace(/\D/g, '');
     if (phoneClean.length < 8) {
-      nextErrors.whatsapp = 'Ingresá un número de WhatsApp válido.';
+      nextErrors.telefono = 'Ingresá un teléfono válido.';
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -106,7 +85,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     }
 
     if (!data.bases) {
-      nextErrors.bases = 'Debés aceptar las Bases y Condiciones.';
+      nextErrors.bases = 'Debés aceptar los Términos y condiciones.';
     }
 
     setErrors(nextErrors);
@@ -119,9 +98,8 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     const payload = {
       nombre: form.nombre.trim(),
       dni: form.dni.replace(/\D/g, ''),
-      whatsapp: form.whatsapp.trim(),
+      telefono: form.telefono.trim(),
       email: form.email.trim().toLowerCase(),
-      zona: form.zona || 'No especificada',
       bases: form.bases,
       codigo: generateCode(),
       fechaRegistro: new Date().toISOString(),
@@ -175,239 +153,152 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
 
   return (
     <motion.div
-      className="form-card"
-      initial={{ opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+      className="ref-form-card"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="form-progress-track" aria-hidden="true">
-        <motion.div
-          className="form-progress-bar"
-          initial={{ width: 0 }}
-          animate={{ width: submittedLead ? '100%' : `${progress}%` }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </div>
-
       <AnimatePresence mode="wait">
         {submittedLead ? (
           <motion.div
             key="success"
             className="success-state"
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
           >
             <div className="success-badge-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
-
-            <span className="success-kicker">INSCRIPCIÓN CONFIRMADA</span>
-            <h2>¡YA ESTÁS ADENTRO!</h2>
+            <h3>¡Ya estás participando!</h3>
             <p className="success-name">
               Mucha suerte, <strong>{submittedLead.nombre.split(' ')[0]}</strong>.
             </p>
-
             <div className="ticket-code-box">
               <span className="code-label">TU CÓDIGO DE PARTICIPACIÓN</span>
               <span className="code-value">{submittedLead.codigo}</span>
-              <button
-                type="button"
-                className="btn-copy-code"
-                onClick={handleCopyCode}
-              >
+              <button type="button" className="btn-copy-code" onClick={handleCopyCode}>
                 {copied ? 'Código copiado ✓' : 'Copiar código'}
               </button>
             </div>
-
-            <p className="success-info">
-              Guardá tu código. Anunciaremos al ganador en las redes oficiales de{' '}
-              <strong>Mi Gusto</strong> y te contactaremos por WhatsApp y Email.
-            </p>
-
             <div className="success-actions">
               <a
                 href={`https://wa.me/?text=${encodeURIComponent(
-                  `Ya estoy participando en el sorteo de Mi Gusto por 4 entradas para ver a Boca en La Bombonera. Sumate acá: ${window.location.href}`
+                  `Ya estoy participando en el sorteo Experiencia MG Lover de Mi Gusto. Sumate acá: ${window.location.href}`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-submit"
+                className="btn-pill-gold"
               >
                 <span>COMPARTIR POR WHATSAPP</span>
+                <span aria-hidden="true">→</span>
               </a>
-
-              <a
-                href="https://www.instagram.com/migustoar/?hl=es"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-instagram-follow"
-              >
-                Seguir a @migustoar en Instagram
-              </a>
-
               <button type="button" className="btn-text-subtle" onClick={handleReset}>
                 Registrar otro DNI
               </button>
             </div>
           </motion.div>
         ) : (
-          <motion.div
-            key="form"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25 }}
-          >
-            <div className="form-header">
-              <div className="form-header-top">
-                <span className="form-kicker">ANOTATE EN 45 SEG</span>
-                <span className="form-pct">{progress}%</span>
-              </div>
-              <h2>Participá por las 4 plateas</h2>
-              <p>Completá tus datos reales para validar tu identidad si salís sorteado.</p>
-            </div>
+          <motion.div key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+            <h2 className="ref-form-title">Completá y participá</h2>
 
             <form onSubmit={handleSubmit} noValidate>
-              <div className="form-row">
-                <div className={`field ${errors.nombre ? 'has-error' : ''}`}>
-                  <label htmlFor="nombre">
-                    Nombre y Apellido <span className="req">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="nombre"
-                    name="nombre"
-                    value={form.nombre}
-                    onChange={handleChange}
-                    placeholder="Ingresar nombre y apellido"
-                    autoComplete="name"
-                    required
-                  />
-                  {errors.nombre && <span className="error-msg">{errors.nombre}</span>}
-                </div>
+              <div className={`ref-field ${errors.nombre ? 'has-error' : ''}`}>
+                <input
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  value={form.nombre}
+                  onChange={handleChange}
+                  placeholder="Nombre y apellido"
+                  aria-label="Nombre y apellido"
+                  autoComplete="name"
+                  required
+                />
+                {errors.nombre && <span className="ref-error">{errors.nombre}</span>}
               </div>
 
-              <div className="form-row two-cols">
-                <div className={`field ${errors.dni ? 'has-error' : ''}`}>
-                  <label htmlFor="dni">
-                    DNI <span className="req">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    id="dni"
-                    name="dni"
-                    inputMode="numeric"
-                    value={form.dni}
-                    onChange={handleChange}
-                    placeholder="Ingresar DNI"
-                    maxLength={10}
-                    required
-                  />
-                  {errors.dni && <span className="error-msg">{errors.dni}</span>}
-                </div>
-
-                <div className={`field ${errors.whatsapp ? 'has-error' : ''}`}>
-                  <label htmlFor="whatsapp">
-                    WhatsApp <span className="req">*</span>
-                  </label>
-                  <input
-                    type="tel"
-                    id="whatsapp"
-                    name="whatsapp"
-                    value={form.whatsapp}
-                    onChange={handleChange}
-                    placeholder="Ingresar teléfono"
-                    autoComplete="tel"
-                    required
-                  />
-                  {errors.whatsapp && <span className="error-msg">{errors.whatsapp}</span>}
-                </div>
+              <div className={`ref-field ${errors.dni ? 'has-error' : ''}`}>
+                <input
+                  type="text"
+                  id="dni"
+                  name="dni"
+                  inputMode="numeric"
+                  value={form.dni}
+                  onChange={handleChange}
+                  placeholder="DNI"
+                  aria-label="DNI"
+                  maxLength={10}
+                  required
+                />
+                {errors.dni && <span className="ref-error">{errors.dni}</span>}
               </div>
 
-              <div className="form-row">
-                <div className={`field ${errors.email ? 'has-error' : ''}`}>
-                  <label htmlFor="email">
-                    Correo electrónico <span className="req">*</span>
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    placeholder="Ingresar correo electrónico"
-                    autoComplete="email"
-                    required
-                  />
-                  {errors.email && <span className="error-msg">{errors.email}</span>}
-                </div>
+              <div className={`ref-field ${errors.telefono ? 'has-error' : ''}`}>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  value={form.telefono}
+                  onChange={handleChange}
+                  placeholder="Teléfono"
+                  aria-label="Teléfono"
+                  autoComplete="tel"
+                  required
+                />
+                {errors.telefono && <span className="ref-error">{errors.telefono}</span>}
               </div>
 
-              <div className="form-row">
-                <div className="field">
-                  <span className="field-label">
-                    Zona / Localidad <span className="opt-tag">(opcional)</span>
-                  </span>
-                  <div className="zona-pills" role="radiogroup" aria-label="Zona o Localidad">
-                    {ZONAS.map((z) => (
-                      <button
-                        key={z}
-                        type="button"
-                        role="radio"
-                        aria-checked={form.zona === z}
-                        className={`zona-pill ${form.zona === z ? 'active' : ''}`}
-                        onClick={() => handleSelectZona(z)}
-                      >
-                        {z}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+              <div className={`ref-field ${errors.email ? 'has-error' : ''}`}>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  placeholder="Email"
+                  aria-label="Email"
+                  autoComplete="email"
+                  required
+                />
+                {errors.email && <span className="ref-error">{errors.email}</span>}
               </div>
 
-              <div className="form-row">
-                <label className="checkbox-field">
-                  <input
-                    type="checkbox"
-                    id="bases"
-                    name="bases"
-                    checked={form.bases}
-                    onChange={handleChange}
-                    required
-                  />
-                  <span>
-                    Acepto las{' '}
-                    <button type="button" className="link-btn" onClick={onOpenBases}>
-                      Bases y Condiciones
-                    </button>{' '}
-                    y autorizo a Mi Gusto a contactarme por este sorteo.
-                  </span>
-                </label>
-                {errors.bases && <span className="error-msg">{errors.bases}</span>}
-              </div>
+              <label className="ref-checkbox">
+                <input
+                  type="checkbox"
+                  id="bases"
+                  name="bases"
+                  checked={form.bases}
+                  onChange={handleChange}
+                  required
+                />
+                <span>
+                  Acepto los{' '}
+                  <button type="button" className="ref-link-inline" onClick={onOpenBases}>
+                    Términos y condiciones
+                  </button>
+                </span>
+              </label>
+              {errors.bases && <span className="ref-error ref-error-block">{errors.bases}</span>}
 
               <motion.button
                 type="submit"
-                className={`btn-submit ${loading ? 'loading' : ''}`}
+                className={`btn-pill-gold btn-pill-full ${loading ? 'loading' : ''}`}
                 disabled={loading}
-                whileHover={{ y: -2 }}
+                whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.985 }}
               >
-                <span className="btn-shine" aria-hidden="true" />
-                <span className="btn-text">QUIERO MIS 4 ENTRADAS</span>
-                <span className="btn-loader" aria-hidden="true" />
+                <span>QUIERO PARTICIPAR</span>
+                <span className="btn-arrow" aria-hidden="true">→</span>
               </motion.button>
 
-              <p className="form-footnote">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                </svg>
-                <span>Tus datos están protegidos · Sin obligación de compra</span>
+              <p className="ref-form-footnote">
+                Una experiencia única te está esperando.
               </p>
             </form>
           </motion.div>
