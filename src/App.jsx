@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { MotionConfig, motion } from 'framer-motion';
+import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import SorteoForm from './components/SorteoForm.jsx';
 import BasesModal from './components/BasesModal.jsx';
 import { launchConfetti } from './utils/confetti.js';
@@ -47,6 +47,14 @@ export default function App() {
   const confettiRef = useRef(null);
   const formSectionRef = useRef(null);
 
+  const { scrollYProgress, scrollY } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
+  const heroParallaxY = useTransform(scrollY, [0, 600], [0, 36]);
+
   function handleAcceptModal() {
     setBasesAcceptSignal((n) => n + 1);
     setModalOpen(false);
@@ -78,6 +86,7 @@ export default function App() {
             />
           </a>
         </div>
+        <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />
       </motion.header>
 
       <main className="landing-shell">
@@ -85,23 +94,28 @@ export default function App() {
             SECCIÓN 1: IMAGEN HERO + BOTÓN ENCIMA
             ========================================= */}
         <section className="hero-banner">
-          <img
+          <motion.img
             src="/assets/IMAGEN%20PRINCIPAL.jpg.jpeg"
             alt="Sorteo Experiencia Exclusiva - Viví una experiencia MG Lover. Te llevamos a la despedida de una leyenda."
             className="hero-banner-img"
+            style={{ y: heroParallaxY }}
+            initial={{ scale: 1.05, opacity: 0.92 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 1, ease: EASE }}
           />
 
           <motion.button
             type="button"
             className="hero-banner-cta"
             onClick={scrollToForm}
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.15, ease: EASE }}
+            transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             aria-label="Quiero participar"
           >
+            <span className="cta-shine-sweep" aria-hidden="true" />
             <img
               src="/assets/BOTON%20QUIERO%20PARTICIPAR.png"
               alt="Quiero participar"
@@ -135,19 +149,28 @@ export default function App() {
               viewport={{ once: true, amount: 0.25 }}
               variants={{
                 hidden: {},
-                visible: { transition: { staggerChildren: 0.09 } },
+                visible: { transition: { staggerChildren: 0.11, delayChildren: 0.12 } },
               }}
             >
-              <div className="timeline-connector" aria-hidden="true" />
+              <motion.div
+                className="timeline-connector"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.75, ease: EASE }}
+                aria-hidden="true"
+              />
 
               {TIMELINE_STEPS.map((step) => (
                 <motion.article
                   className="timeline-item"
                   key={step.num}
                   variants={{
-                    hidden: { opacity: 0, y: 18 },
-                    visible: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE } },
+                    hidden: { opacity: 0, y: 20 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: EASE } },
                   }}
+                  whileHover={{ y: -3 }}
+                  transition={{ duration: 0.2 }}
                 >
                   <div className="timeline-num">{step.num}</div>
                   <div className="timeline-icon">

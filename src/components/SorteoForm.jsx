@@ -125,7 +125,9 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     const { name, value, type, checked } = e.target;
     let nextVal = type === 'checkbox' ? checked : value;
     if (name === 'dni') {
-      nextVal = value.replace(/[^\d.]/g, '');
+      nextVal = value.replace(/\D/g, '').slice(0, 8);
+    } else if (name === 'telefono') {
+      nextVal = value.replace(/[^\d+\-\s]/g, '').slice(0, 18);
     }
     setForm((prev) => ({ ...prev, [name]: nextVal }));
     if (errors[name]) {
@@ -133,42 +135,51 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
     }
   }
 
+  function getFieldError(name, value, checkDuplicateDni = true) {
+    if (name === 'nombre') {
+      if (!value || value.trim().length < 3) return 'Ingresá tu nombre y apellido.';
+    } else if (name === 'dni') {
+      const dniClean = String(value || '').replace(/\D/g, '');
+      if (dniClean.length < 7 || dniClean.length > 8) {
+        return 'Ingresá un DNI válido (7 u 8 dígitos).';
+      }
+      if (checkDuplicateDni && getSavedLeads().some((l) => l.dni === dniClean)) {
+        return 'Este DNI ya está registrado en el sorteo.';
+      }
+    } else if (name === 'telefono') {
+      const phoneClean = String(value || '').replace(/\D/g, '');
+      if (phoneClean.length < 10 || phoneClean.length > 15) {
+        return 'Ingresá un teléfono válido (ej: 11 5555-1234).';
+      }
+    } else if (name === 'email') {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || '').trim())) {
+        return 'Ingresá un correo electrónico válido.';
+      }
+    } else if (name === 'sucursal') {
+      if (!value) return 'Seleccioná una sucursal.';
+    } else if (name === 'mayorEdad') {
+      if (!value) return 'Debés confirmar que sos mayor de 18 años.';
+    } else if (name === 'bases') {
+      if (!value) return 'Debés aceptar los Términos y condiciones.';
+    }
+    return '';
+  }
+
+  function handleBlur(e) {
+    const { name, value } = e.target;
+    const msg = getFieldError(name, value);
+    if (msg) {
+      setErrors((prev) => ({ ...prev, [name]: msg }));
+    }
+  }
+
   function validate(data) {
     const nextErrors = {};
-
-    if (!data.nombre || data.nombre.trim().length < 3) {
-      nextErrors.nombre = 'Ingresá tu nombre y apellido.';
+    const fields = ['nombre', 'dni', 'telefono', 'email', 'sucursal', 'mayorEdad', 'bases'];
+    for (const field of fields) {
+      const msg = getFieldError(field, data[field]);
+      if (msg) nextErrors[field] = msg;
     }
-
-    const dniClean = data.dni.replace(/\D/g, '');
-    if (dniClean.length < 7 || dniClean.length > 8) {
-      nextErrors.dni = 'Ingresá un DNI válido (7 u 8 dígitos).';
-    } else if (getSavedLeads().some((l) => l.dni === dniClean)) {
-      nextErrors.dni = 'Este DNI ya está registrado en el sorteo.';
-    }
-
-    const phoneClean = data.telefono.replace(/\D/g, '');
-    if (phoneClean.length < 8) {
-      nextErrors.telefono = 'Ingresá un teléfono válido.';
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(data.email)) {
-      nextErrors.email = 'Ingresá un correo electrónico válido.';
-    }
-
-    if (!data.sucursal) {
-      nextErrors.sucursal = 'Seleccioná una sucursal.';
-    }
-
-    if (!data.mayorEdad) {
-      nextErrors.mayorEdad = 'Debés confirmar que sos mayor de 18 años.';
-    }
-
-    if (!data.bases) {
-      nextErrors.bases = 'Debés aceptar los Términos y condiciones.';
-    }
-
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   }
@@ -237,10 +248,10 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
   return (
     <motion.div
       className="ref-form-card"
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 44 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
     >
       <AnimatePresence mode="wait">
         {submittedLead ? (
@@ -297,6 +308,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                   name="nombre"
                   value={form.nombre}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   placeholder="Nombre y apellido"
                   aria-label="Nombre y apellido"
                   autoComplete="name"
@@ -313,9 +325,10 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                   inputMode="numeric"
                   value={form.dni}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   placeholder="DNI"
                   aria-label="DNI"
-                  maxLength={10}
+                  maxLength={8}
                   required
                 />
                 {errors.dni && <span className="ref-error">{errors.dni}</span>}
@@ -326,11 +339,14 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                   type="tel"
                   id="telefono"
                   name="telefono"
+                  inputMode="tel"
                   value={form.telefono}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   placeholder="Teléfono"
                   aria-label="Teléfono"
                   autoComplete="tel"
+                  maxLength={18}
                   required
                 />
                 {errors.telefono && <span className="ref-error">{errors.telefono}</span>}
@@ -343,6 +359,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                   name="email"
                   value={form.email}
                   onChange={handleChange}
+                  onBlur={handleBlur}
                   placeholder="Email"
                   aria-label="Email"
                   autoComplete="email"

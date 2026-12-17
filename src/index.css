@@ -79,6 +79,17 @@ body {
   z-index: 40;
 }
 
+.scroll-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
 .header-inner {
   display: flex;
   align-items: center;
@@ -120,10 +131,37 @@ body {
   z-index: 5;
   background: none;
   border: none;
+  border-radius: 999px;
+  overflow: hidden;
   padding: 0;
   width: clamp(210px, 22vw, 310px);
   cursor: pointer;
   transition: filter 0.18s ease;
+}
+
+.cta-shine-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.42) 48%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: cta-shine 4.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes cta-shine {
+  0%,
+  72% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
 }
 
 .hero-banner-cta img {
@@ -242,6 +280,7 @@ body {
   right: 44px;
   height: 1px;
   background: #C7CCD6;
+  transform-origin: left center;
   z-index: 0;
 }
 
@@ -524,16 +563,16 @@ body {
 
 .ref-field.has-error input,
 .ref-field.has-error .ref-select-trigger {
-  border-color: var(--gold);
-  background: rgba(224, 191, 128, 0.12);
+  border-color: rgba(198, 40, 40, 0.55);
+  background: rgba(198, 40, 40, 0.03);
 }
 
 .ref-error {
   display: block;
   margin-top: 4px;
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--navy);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #C62828;
 }
 
 .ref-error-block {
