@@ -99,18 +99,18 @@ export default function App() {
             alt="Sorteo Experiencia Exclusiva - Viví una experiencia MG Lover. Te llevamos a la despedida de una leyenda."
             className="hero-banner-img"
             style={{ y: heroParallaxY }}
-            initial={{ scale: 1.05, opacity: 0.92 }}
+            initial={{ scale: 1.06, opacity: 0.9 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1, ease: EASE }}
+            transition={{ duration: 1.5, ease: EASE }}
           />
 
           <motion.button
             type="button"
             className="hero-banner-cta"
             onClick={scrollToForm}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.22, ease: EASE }}
+            transition={{ duration: 0.85, delay: 0.35, ease: EASE }}
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             aria-label="Quiero participar"
@@ -130,10 +130,10 @@ export default function App() {
           <div className="ref-container">
             <motion.div
               className="exp-header"
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, ease: EASE }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.85, ease: EASE }}
             >
               <img
                 src="/assets/titulo-sorteo.png"
@@ -146,18 +146,18 @@ export default function App() {
               className="timeline-grid"
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.2 }}
               variants={{
                 hidden: {},
-                visible: { transition: { staggerChildren: 0.11, delayChildren: 0.12 } },
+                visible: { transition: { staggerChildren: 0.18, delayChildren: 0.18 } },
               }}
             >
               <motion.div
                 className="timeline-connector"
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.75, ease: EASE }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 1.25, ease: EASE }}
                 aria-hidden="true"
               />
 
@@ -166,11 +166,11 @@ export default function App() {
                   className="timeline-item"
                   key={step.num}
                   variants={{
-                    hidden: { opacity: 0, y: 20 },
-                    visible: { opacity: 1, y: 0, transition: { duration: 0.48, ease: EASE } },
+                    hidden: { opacity: 0, y: 26 },
+                    visible: { opacity: 1, y: 0, transition: { duration: 0.78, ease: EASE } },
                   }}
                   whileHover={{ y: -3 }}
-                  transition={{ duration: 0.2 }}
+                  transition={{ duration: 0.25 }}
                 >
                   <div className="timeline-num">{step.num}</div>
                   <div className="timeline-icon">
