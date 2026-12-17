@@ -108,7 +108,7 @@ export default function App() {
               className="header-link header-link-btn"
               onClick={() => setModalOpen(true)}
             >
-              Bases
+              Bases y Condiciones
             </button>
             <button
               type="button"
@@ -299,14 +299,6 @@ export default function App() {
                 </svg>
               </a>
             </div>
-
-            <button
-              type="button"
-              className="terms-link terms-link-light"
-              onClick={() => setModalOpen(true)}
-            >
-              Bases y Condiciones
-            </button>
           </div>
         </div>
       </footer>

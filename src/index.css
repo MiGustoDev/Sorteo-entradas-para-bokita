@@ -481,12 +481,12 @@ body {
 .ref-field input:focus {
   border-color: var(--navy);
   background: var(--white);
-  box-shadow: 0 0 0 3px rgba(16, 63, 121, 0.12);
+  box-shadow: 0 0 0 3px rgba(0, 12, 38, 0.12);
 }
 
 .ref-field.has-error input {
   border-color: var(--gold);
-  background: rgba(243, 178, 41, 0.08);
+  background: rgba(224, 191, 128, 0.12);
 }
 
 .ref-error {
@@ -680,29 +680,26 @@ body {
 .footer-socials {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 18px;
 }
 
 .social-link {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--white);
-  transition: color 0.18s, border-color 0.18s;
+  color: rgba(255, 255, 255, 0.86);
+  transition: color 0.18s ease, transform 0.18s ease;
 }
 
 .social-link svg {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 .social-link:hover {
   color: var(--gold);
-  border-color: var(--gold);
+  transform: translateY(-2px);
 }
 
 /* =========================================================
@@ -711,7 +708,7 @@ body {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(16, 63, 121, 0.82);
+  background: rgba(0, 12, 38, 0.84);
   backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
@@ -784,6 +781,11 @@ body {
   font-size: 0.92rem;
   font-weight: 800;
   cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.btn-submit:hover {
+  background: var(--gold-light);
 }
 
 #confetti-canvas {
