@@ -4,15 +4,15 @@
    ========================================================= */
 
 :root {
-  --navy: #103F79;
+  --navy: #000C26;
+  --navy-alt: #000E2F;
   --white: #FFFFFF;
-  --gold: #F3B229;
+  --gold: #E0BF80;
+  --gold-light: #ECCA86;
 
   --ink: #111827;
   --ink-muted: #525B6C;
   --border-light: #E2E6EE;
-  --mold-bg: #DCE3EE;
-  --mold-bg-alt: #C9D2E0;
 
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Barlow Condensed', system-ui, sans-serif;
@@ -47,7 +47,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--white);
+  background: var(--gold-light);
 }
 
 body {
@@ -72,9 +72,8 @@ body {
    ========================================================= */
 .site-header {
   padding: 16px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(16, 63, 121, 0.94);
-  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--navy);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -119,7 +118,7 @@ body {
 }
 
 .header-link:hover {
-  color: var(--white);
+  color: var(--gold);
 }
 
 .header-cta {
@@ -143,6 +142,11 @@ body {
   width: 15px;
   height: 15px;
   transition: transform 0.18s;
+}
+
+.header-cta:hover {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
 }
 
 .header-cta:hover svg {
