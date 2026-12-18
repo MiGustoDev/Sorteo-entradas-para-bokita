@@ -95,8 +95,8 @@ export default function App() {
             ========================================= */}
         <section className="hero-banner">
           <motion.img
-            src="/assets/IMAGEN%20PRINCIPAL.jpg.jpeg"
-            alt="Sorteo Experiencia Exclusiva - Viví una experiencia MG Lover. Te llevamos a la despedida de una leyenda."
+            src="/assets/IMAGEN%20PRINCIPAL.jpg.jpg"
+            alt="Día del sorteo: Viernes 17hs - Viví una experiencia MG Lover. Te llevamos a la despedida de una leyenda."
             className="hero-banner-img"
             style={{ y: heroParallaxY }}
             initial={{ scale: 1.06, opacity: 0.9 }}
@@ -204,12 +204,17 @@ export default function App() {
             SECCIÓN 3: COLLAGE INFERIOR + FORMULARIO
             ========================================= */}
         <section className="bottom-collage" id="participar" ref={formSectionRef}>
-          <img
-            src="/assets/IMAGEN%20FINAL.png"
-            alt=""
-            className="bottom-collage-bg"
-            aria-hidden="true"
-          />
+          <picture className="bottom-collage-picture" aria-hidden="true">
+            <source
+              media="(max-width: 960px)"
+              srcSet="/assets/IMAGEN%20FINAL%20MOBILE.png"
+            />
+            <img
+              src="/assets/IMAGEN%20FINAL.png"
+              alt=""
+              className="bottom-collage-bg"
+            />
+          </picture>
 
           <div className="ref-container collage-content">
             <div className="collage-spacer" aria-hidden="true" />

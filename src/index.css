@@ -127,7 +127,7 @@ body {
 .hero-banner-cta {
   position: absolute;
   left: 6.5%;
-  top: 71%;
+  top: 77%;
   z-index: 5;
   background: none;
   border: none;
@@ -388,6 +388,7 @@ body {
   overflow: hidden;
 }
 
+.bottom-collage-picture,
 .bottom-collage-bg {
   position: absolute;
   inset: 0;
