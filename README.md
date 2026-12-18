@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/assets/logo-mi-gusto-negro.webp" alt="Mi Gusto" width="160" />
+  <img src="public/assets/logo-mi-gusto-blanco.png" alt="Mi Gusto" width="160" />
 
   <h1>Mi Gusto × La Despedida — Landing Sorteo</h1>
 
