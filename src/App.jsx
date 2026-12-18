@@ -112,17 +112,23 @@ export default function App() {
             SECCIÓN 1: IMAGEN HERO + BOTÓN ENCIMA
             ========================================= */}
         <section className="hero-banner">
-          <motion.img
-            src={`${BASE_URL}assets/IMAGEN%20PRINCIPAL.jpg.jpg`}
-            alt="Día del sorteo: Viernes 17hs - Viví una experiencia MG Lover. Te llevamos a la despedida de una leyenda."
-            className="hero-banner-img"
-            fetchPriority="high"
-            decoding="async"
-            style={{ y: heroParallaxY }}
-            initial={{ scale: 1.06, opacity: 0.9 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.5, ease: EASE }}
-          />
+          <picture className="hero-banner-picture">
+            <source
+              media="(max-width: 960px)"
+              srcSet={`${BASE_URL}assets/IMAGEN%20PRINCIPAL%20MOBILE.jpg.jpeg`}
+            />
+            <motion.img
+              src={`${BASE_URL}assets/IMAGEN%20PRINCIPAL.jpg.jpg`}
+              alt="Día del sorteo: Viernes 17hs - Viví una experiencia MG Lover. Te llevamos a la despedida de una leyenda."
+              className="hero-banner-img"
+              fetchPriority="high"
+              decoding="async"
+              style={{ y: heroParallaxY }}
+              initial={{ scale: 1.06, opacity: 0.9 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 1.5, ease: EASE }}
+            />
+          </picture>
 
           <motion.button
             type="button"
@@ -158,11 +164,20 @@ export default function App() {
             >
               <img
                 src={`${BASE_URL}assets/titulo-sorteo.webp`}
-                alt="Sorteamos 4 entradas y una puede ser tuya. Día de partido: Domingo 20/12. Ubicación: Platea Media"
+                alt="Sorteamos 4 entradas y una puede ser tuya"
                 className="exp-title-img"
                 loading="lazy"
                 decoding="async"
               />
+              <p className="exp-match-meta">
+                <span>
+                  <strong>DÍA DE PARTIDO:</strong> Domingo 20/12
+                </span>
+                <span className="exp-meta-gap" aria-hidden="true" />
+                <span>
+                  <strong>UBICACIÓN:</strong> Platea Media
+                </span>
+              </p>
             </motion.div>
 
             <motion.div
@@ -184,7 +199,7 @@ export default function App() {
                 aria-hidden="true"
               />
 
-              {TIMELINE_STEPS.map((step) => (
+              {TIMELINE_STEPS.map((step, idx) => (
                 <motion.article
                   className="timeline-item"
                   key={step.num}
@@ -195,6 +210,20 @@ export default function App() {
                   whileHover={{ y: -3 }}
                   transition={{ duration: 0.25 }}
                 >
+                  {(idx === 0 || idx === 2) && (
+                    <motion.span
+                      className="timeline-mobile-connector"
+                      initial={{ scaleX: 0 }}
+                      whileInView={{ scaleX: 1 }}
+                      viewport={{ once: true, amount: 0.25 }}
+                      transition={{
+                        duration: 0.65,
+                        delay: idx === 0 ? 0.25 : 0.6,
+                        ease: EASE,
+                      }}
+                      aria-hidden="true"
+                    />
+                  )}
                   <div className="timeline-num">{step.num}</div>
                   <div className="timeline-icon">
                     <img src={step.iconSrc} alt={step.iconAlt} loading="lazy" decoding="async" />
@@ -206,29 +235,22 @@ export default function App() {
               ))}
             </motion.div>
 
-            <div className="exp-requirements-card">
-              <div className="exp-req-items">
-                <div className="exp-req-pill">
-                  <span className="exp-req-tag">REQUISITO</span>
-                  <span className="exp-req-text">
-                    Ser <strong>MG Lover</strong>
-                  </span>
-                </div>
-
-                <div className="exp-req-pill exp-req-pill-vip">
-                  <span className="exp-req-tag exp-req-tag-vip">★ VIP LOVER</span>
-                  <span className="exp-req-text">
-                    ¡<strong>Triplicás</strong> tus chances!
-                  </span>
-                </div>
-              </div>
-
+            <div className="exp-requirements">
+              <p>
+                <span className="req-line">
+                  <strong>Requisitos:</strong> Ser un MG Lover
+                </span>
+                <span className="req-sep" aria-hidden="true">|</span>
+                <span className="req-line">
+                  Si sos VIP LOVER, <strong>triplicás</strong> tus chances!
+                </span>
+              </p>
               <button
                 type="button"
-                className="terms-link-pill"
+                className="terms-link"
                 onClick={() => setModalOpen(true)}
               >
-                Ver Términos y condiciones
+                Términos y condiciones
               </button>
             </div>
           </div>
