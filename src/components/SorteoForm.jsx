@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { insertParticipante, isSheetsConfigured } from '../lib/sheets.js';
 
 const STORAGE_KEY = 'mg_sorteo_boca_leads_v1';
-const WEBHOOK_URL = import.meta.env.VITE_WEBHOOK_URL || '';
 
 const SUCURSALES = [
   'Ballester',
@@ -204,13 +204,8 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
 
     setLoading(true);
     try {
-      if (WEBHOOK_URL) {
-        const res = await fetch(WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error('Error al enviar al servidor');
+      if (isSheetsConfigured) {
+        await insertParticipante(payload);
       } else {
         await new Promise((r) => setTimeout(r, 550));
       }
@@ -221,7 +216,11 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
       onSuccess?.();
     } catch (err) {
       console.error(err);
-      setErrors({ bases: 'Hubo un problema al registrar tus datos. Intentá nuevamente.' });
+      if (err.code === 'DUPLICATE_DNI') {
+        setErrors({ dni: 'Este DNI ya está registrado en el sorteo.' });
+      } else {
+        setErrors({ bases: 'Hubo un problema al registrar tus datos. Intentá nuevamente.' });
+      }
     } finally {
       setLoading(false);
     }
@@ -469,7 +468,7 @@ export default function SorteoForm({ onOpenBases, basesAcceptSignal = 0, onSucce
                 aria-label="Quiero participar"
               >
                 <img
-                  src="/assets/BOTON%20QUIERO%20PARTICIPAR.png"
+                  src={`${import.meta.env.BASE_URL}assets/boton-quiero-participar.webp`}
                   alt="Quiero participar"
                 />
               </motion.button>

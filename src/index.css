@@ -929,10 +929,656 @@ body {
   }
 
   .timeline-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 14px;
+  }
+
+  .timeline-item {
+    align-items: center;
+    text-align: center;
+  }
+
+  .timeline-heading {
+    font-size: 0.92rem;
+    line-height: 1.2;
+  }
+
+  .timeline-desc {
+    font-size: 0.82rem;
+    line-height: 1.35;
   }
 
   .ref-form-card {
     padding: 26px 20px 22px;
   }
+}
+
+
+/* =========================================
+   VISTA /GANADOR — SORTEADOR OFICIAL
+   ========================================= */
+
+.ganador-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, #0a2a5c 0%, #060d1c 55%, #040812 100%);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+}
+
+.ganador-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ganador-logo {
+  height: 38px;
+  filter: brightness(0) invert(1);
+}
+
+.ganador-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(245, 184, 0, 0.14);
+  border: 1px solid rgba(245, 184, 0, 0.4);
+  color: #ffd54f;
+}
+
+.ganador-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.ganador-card {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(11, 22, 44, 0.88);
+  border: 1px solid rgba(245, 184, 0, 0.35);
+  border-radius: 20px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.ganador-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #f5b800;
+  margin-bottom: 8px;
+}
+
+.ganador-login h1 {
+  font-size: 1.7rem;
+  margin-bottom: 8px;
+}
+
+.ganador-login p {
+  color: #9fb0cc;
+  font-size: 0.92rem;
+  margin-bottom: 22px;
+}
+
+.ganador-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ganador-login-form input {
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(6, 13, 28, 0.9);
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.ganador-login-form input:focus {
+  border-color: #f5b800;
+}
+
+.ganador-stage {
+  width: 100%;
+  max-width: 900px;
+  background: rgba(11, 22, 44, 0.85);
+  border: 1px solid rgba(245, 184, 0, 0.35);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.ganador-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+.ganador-topbar h1 {
+  font-size: 2rem;
+}
+
+.ganador-stat {
+  background: rgba(0, 59, 115, 0.45);
+  border: 1px solid rgba(245, 184, 0, 0.35);
+  border-radius: 14px;
+  padding: 12px 20px;
+  text-align: right;
+}
+
+.ganador-stat-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #9fb0cc;
+}
+
+.ganador-stat-value {
+  font-size: 1.8rem;
+  color: #ffd54f;
+}
+
+.ganador-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  background: rgba(6, 13, 28, 0.65);
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.ganador-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  color: #dbe6f6;
+}
+
+.ganador-select-wrap select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #0a1730;
+  color: #fff;
+}
+
+.ganador-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+
+.ganador-toggle input {
+  accent-color: #f5b800;
+  width: 16px;
+  height: 16px;
+}
+
+.ganador-btn-primary {
+  padding: 14px 26px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f5b800 0%, #ffcf33 100%);
+  color: #061024;
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s;
+}
+
+.ganador-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.ganador-btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.ganador-error {
+  color: #ff5c72;
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.ganador-countdown {
+  font-size: 7rem;
+  font-weight: 900;
+  text-align: center;
+  color: #ffd54f;
+  padding: 40px 0;
+  text-shadow: 0 0 40px rgba(245, 184, 0, 0.45);
+}
+
+.ganador-winner-card {
+  background: linear-gradient(135deg, rgba(0, 59, 115, 0.9) 0%, rgba(7, 23, 54, 0.95) 100%);
+  border: 2px solid #f5b800;
+  border-radius: 20px;
+  padding: 36px 28px;
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.ganador-crown {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #061024;
+  background: #f5b800;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.ganador-name {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.ganador-code {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #ffd54f;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px dashed rgba(245, 184, 0, 0.6);
+  padding: 8px 20px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.ganador-meta {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.ganador-suplentes h3 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9fb0cc;
+  margin-bottom: 14px;
+}
+
+.ganador-suplentes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.ganador-suplente-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.suplente-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f5b800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.suplente-code {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffd54f;
+}
+
+.suplente-meta {
+  font-size: 0.82rem;
+  color: #9fb0cc;
+}
+
+
+/* =========================================
+   OPTIMIZACIÓN MOBILE (<= 768px y <= 560px)
+   ========================================= */
+
+@media (max-width: 768px) {
+  .collage-content {
+    grid-template-columns: 1fr !important;
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .collage-spacer {
+    display: none !important;
+  }
+
+  .collage-form-wrap {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .bottom-collage {
+    min-height: auto;
+    padding: 28px 0 44px;
+  }
+
+  .bottom-collage-bg {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .exp-title-img {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .footer-brand {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* Vista /ganador en mobile */
+  .ganador-header {
+    padding: 16px 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ganador-logo {
+    height: 30px;
+  }
+
+  .ganador-stage {
+    padding: 22px 18px;
+    border-radius: 18px;
+  }
+
+  .ganador-topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ganador-stat {
+    width: 100%;
+    text-align: left;
+  }
+
+  .ganador-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ganador-btn-primary {
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .ref-container {
+    padding: 0 16px;
+  }
+
+  .hero-banner-cta {
+    top: 68%;
+    left: 5%;
+    width: 44%;
+    min-width: 148px;
+  }
+
+  .experience-section {
+    padding: 40px 0 44px;
+  }
+
+  .timeline-grid {
+    gap: 24px;
+  }
+
+  .exp-requirements {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .req-sep {
+    display: none;
+  }
+
+  .exp-requirements p {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ref-form-card {
+    padding: 24px 16px 20px;
+    border-radius: 18px;
+  }
+
+  /* Evita el auto-zoom de Safari iOS al enfocar inputs */
+  .ref-form-card input,
+  .ref-form-card select,
+  .ref-form-card button.sucursal-trigger,
+  .ganador-login-form input {
+    font-size: 16px !important;
+  }
+
+  .modal-box {
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-body {
+    max-height: 62vh;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+/* =========================================
+   TARJETA REQUISITOS + NAVBAR MOBILE CENTRADO
+   ========================================= */
+
+.exp-requirements-card {
+  margin: 40px auto 0;
+  max-width: 760px;
+  padding: 24px 28px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f8fafc 0%, #fffaf0 100%);
+  border: 1.5px solid rgba(201, 152, 46, 0.38);
+  box-shadow: 0 12px 32px rgba(0, 12, 38, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.exp-req-items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.exp-req-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 12, 38, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 12, 38, 0.05);
+  color: #0b1b3a;
+  font-size: 0.95rem;
+}
+
+.exp-req-pill-vip {
+  background: linear-gradient(135deg, #001845 0%, #002e7a 100%);
+  border-color: #d4a017;
+  color: #ffffff;
+}
+
+.exp-req-tag {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #001845;
+  color: #ffffff;
+}
+
+.exp-req-tag-vip {
+  background: #f5b800;
+  color: #001233;
+}
+
+.exp-req-text strong {
+  font-weight: 800;
+}
+
+.terms-link-pill {
+  background: transparent;
+  border: 1px solid rgba(0, 46, 122, 0.25);
+  color: #002e7a;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.terms-link-pill:hover {
+  background: #002e7a;
+  border-color: #002e7a;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    justify-content: center !important;
+  }
+
+  .exp-requirements-card {
+    margin-top: 28px;
+    padding: 20px 16px;
+    gap: 14px;
+  }
+
+  .exp-req-items {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .exp-req-pill {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* =========================================
+   RULETA DE NOMBRES EN /GANADOR
+   ========================================= */
+
+.roulette-box {
+  background: linear-gradient(135deg, rgba(0, 42, 102, 0.92) 0%, rgba(6, 16, 38, 0.96) 100%);
+  border: 2px solid rgba(245, 184, 0, 0.55);
+  border-radius: 22px;
+  padding: 40px 24px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(245, 184, 0, 0.08);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.roulette-box.is-slow {
+  border-color: #ffd54f;
+  box-shadow: 0 20px 55px rgba(245, 184, 0, 0.28), inset 0 0 50px rgba(245, 184, 0, 0.16);
+}
+
+.roulette-status {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #ffd54f;
+  background: rgba(245, 184, 0, 0.14);
+  border: 1px solid rgba(245, 184, 0, 0.35);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.roulette-window {
+  background: rgba(4, 10, 24, 0.75);
+  border: 1.5px dashed rgba(245, 184, 0, 0.65);
+  border-radius: 16px;
+  padding: 28px 20px;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.roulette-name {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.roulette-code {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffd54f;
 }

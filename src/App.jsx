@@ -2,30 +2,32 @@ import { useRef, useState } from 'react';
 import { MotionConfig, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import SorteoForm from './components/SorteoForm.jsx';
 import BasesModal from './components/BasesModal.jsx';
+import GanadorPage from './pages/GanadorPage.jsx';
 import { launchConfetti } from './utils/confetti.js';
 
 const EASE = [0.22, 1, 0.36, 1];
+const BASE_URL = import.meta.env.BASE_URL || '/';
 
 const TIMELINE_STEPS = [
   {
     num: '1',
     title: 'PREVIA EN\nMI GUSTO',
     desc: 'La previa empieza con nosotros.',
-    iconSrc: '/assets/icono-1-previa.png',
+    iconSrc: `${BASE_URL}assets/icono-1-previa.png`,
     iconAlt: 'Reloj de arena',
   },
   {
     num: '2',
     title: 'ALMUERZO\nPACK 3 + BEBIDA',
     desc: 'La mejor comida para un gran día.',
-    iconSrc: '/assets/icono-2-almuerzo.png',
+    iconSrc: `${BASE_URL}assets/icono-2-almuerzo.png`,
     iconAlt: 'Empanada y bebida',
   },
   {
     num: '3',
     title: 'REGALOS\nEXCLUSIVOS',
     desc: 'Viví el evento con un kit especial de recuerdo.',
-    iconSrc: '/assets/icono-3-regalos.png',
+    iconSrc: `${BASE_URL}assets/icono-3-regalos.png`,
     iconAlt: 'Cajas de regalo',
   },
   {
@@ -36,12 +38,19 @@ const TIMELINE_STEPS = [
         1 entrada con acceso a <strong>Platea Media.</strong>
       </>
     ),
-    iconSrc: '/assets/icono-4-entradas.png',
+    iconSrc: `${BASE_URL}assets/icono-4-entradas.png`,
     iconAlt: 'Entradas',
   },
 ];
 
 export default function App() {
+  const normalizedPath =
+    typeof window !== 'undefined'
+      ? window.location.pathname.replace(/\/+$/, '').toLowerCase()
+      : '';
+  const isGanadorRoute =
+    normalizedPath === '/ganador' || normalizedPath === '/ladespedida/ganador';
+
   const [modalOpen, setModalOpen] = useState(false);
   const [basesAcceptSignal, setBasesAcceptSignal] = useState(0);
   const confettiRef = useRef(null);
@@ -54,6 +63,14 @@ export default function App() {
     restDelta: 0.001,
   });
   const heroParallaxY = useTransform(scrollY, [0, 600], [0, 36]);
+
+  if (isGanadorRoute) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <GanadorPage />
+      </MotionConfig>
+    );
+  }
 
   function handleAcceptModal() {
     setBasesAcceptSignal((n) => n + 1);
@@ -80,9 +97,10 @@ export default function App() {
         <div className="ref-container header-inner">
           <a href="#" className="brand" aria-label="Mi Gusto">
             <img
-              src="/assets/logo-mi-gusto-negro.png"
+              src={`${BASE_URL}assets/logo-mi-gusto-negro.webp`}
               alt="Mi Gusto"
               className="brand-logo"
+              decoding="async"
             />
           </a>
         </div>
@@ -95,9 +113,11 @@ export default function App() {
             ========================================= */}
         <section className="hero-banner">
           <motion.img
-            src="/assets/IMAGEN%20PRINCIPAL.jpg.jpg"
+            src={`${BASE_URL}assets/IMAGEN%20PRINCIPAL.jpg.jpg`}
             alt="Día del sorteo: Viernes 17hs - Viví una experiencia MG Lover. Te llevamos a la despedida de una leyenda."
             className="hero-banner-img"
+            fetchPriority="high"
+            decoding="async"
             style={{ y: heroParallaxY }}
             initial={{ scale: 1.06, opacity: 0.9 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -117,8 +137,9 @@ export default function App() {
           >
             <span className="cta-shine-sweep" aria-hidden="true" />
             <img
-              src="/assets/BOTON%20QUIERO%20PARTICIPAR.png"
+              src={`${BASE_URL}assets/boton-quiero-participar.webp`}
               alt="Quiero participar"
+              decoding="async"
             />
           </motion.button>
         </section>
@@ -136,9 +157,11 @@ export default function App() {
               transition={{ duration: 0.85, ease: EASE }}
             >
               <img
-                src="/assets/titulo-sorteo.png"
+                src={`${BASE_URL}assets/titulo-sorteo.webp`}
                 alt="Sorteamos 4 entradas y una puede ser tuya. Día de partido: Domingo 20/12. Ubicación: Platea Media"
                 className="exp-title-img"
+                loading="lazy"
+                decoding="async"
               />
             </motion.div>
 
@@ -174,7 +197,7 @@ export default function App() {
                 >
                   <div className="timeline-num">{step.num}</div>
                   <div className="timeline-icon">
-                    <img src={step.iconSrc} alt={step.iconAlt} />
+                    <img src={step.iconSrc} alt={step.iconAlt} loading="lazy" decoding="async" />
                   </div>
                   <h3 className="timeline-heading">{step.title}</h3>
                   <span className="timeline-divider" aria-hidden="true" />
@@ -183,18 +206,29 @@ export default function App() {
               ))}
             </motion.div>
 
-            <div className="exp-requirements">
-              <p>
-                <strong>Requisitos:</strong> Ser un MG Lover
-                <span className="req-sep" aria-hidden="true">|</span>
-                Si sos VIP LOVER, <strong>triplicás</strong> tus chances!
-              </p>
+            <div className="exp-requirements-card">
+              <div className="exp-req-items">
+                <div className="exp-req-pill">
+                  <span className="exp-req-tag">REQUISITO</span>
+                  <span className="exp-req-text">
+                    Ser <strong>MG Lover</strong>
+                  </span>
+                </div>
+
+                <div className="exp-req-pill exp-req-pill-vip">
+                  <span className="exp-req-tag exp-req-tag-vip">★ VIP LOVER</span>
+                  <span className="exp-req-text">
+                    ¡<strong>Triplicás</strong> tus chances!
+                  </span>
+                </div>
+              </div>
+
               <button
                 type="button"
-                className="terms-link"
+                className="terms-link-pill"
                 onClick={() => setModalOpen(true)}
               >
-                Términos y condiciones
+                Ver Términos y condiciones
               </button>
             </div>
           </div>
@@ -207,12 +241,14 @@ export default function App() {
           <picture className="bottom-collage-picture" aria-hidden="true">
             <source
               media="(max-width: 960px)"
-              srcSet="/assets/IMAGEN%20FINAL%20MOBILE.png"
+              srcSet={`${BASE_URL}assets/IMAGEN%20FINAL%20MOBILE.png`}
             />
             <img
-              src="/assets/IMAGEN%20FINAL.png"
+              src={`${BASE_URL}assets/IMAGEN%20FINAL.png`}
               alt=""
               className="bottom-collage-bg"
+              loading="lazy"
+              decoding="async"
             />
           </picture>
 
@@ -233,9 +269,11 @@ export default function App() {
         <div className="ref-container footer-inner">
           <div className="footer-brand">
             <img
-              src="/assets/logo-mi-gusto-negro.png"
+              src={`${BASE_URL}assets/logo-mi-gusto-negro.webp`}
               alt="Mi Gusto"
               className="footer-logo"
+              loading="lazy"
+              decoding="async"
             />
             <div className="footer-legal">
               <p>© 2026 Mi Gusto. Todos los derechos reservados.</p>
